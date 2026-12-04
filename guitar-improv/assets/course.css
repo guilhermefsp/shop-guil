@@ -1,0 +1,80 @@
+/* Shared stylesheet for every lesson and reference sheet. Tufte-ish: serif body, generous margins, quiet colour. */
+:root {
+  --bg: #fffff8;
+  --ink: #1d1d1b;
+  --mute: #6b6b66;
+  --line: #e4e2d8;
+  --accent: #c8651b;      /* root note / emphasis (matches the Scale Visualizer) */
+  --cell: #1d1d1b;        /* notes in play */
+  --ghost: #cfcdc4;       /* rest of the scale, shown for context */
+  --good: #2f7d4f;
+  --bad: #b3362c;
+  --panel: #f6f4ea;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151512; --ink: #ecebe4; --mute: #9b9a92; --line: #34332d;
+    --cell: #ecebe4; --ghost: #4a4943; --panel: #1f1f1b; --good: #6cc08f; --bad: #e0786d;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 19px; }
+body {
+  margin: 0 auto; padding: 3rem 1.4rem 5rem; max-width: 42rem;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--serif); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+nav.crumbs { font: 0.75rem var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--mute); margin-bottom: 2rem; }
+nav.crumbs a { color: inherit; }
+h1 { font-weight: 400; font-size: 2.1rem; line-height: 1.15; margin: 0 0 .4rem; }
+p.subtitle { font-style: italic; color: var(--mute); margin: 0 0 2.2rem; font-size: 1.1rem; }
+h2 { font-weight: 400; font-style: italic; font-size: 1.45rem; margin: 2.8rem 0 .6rem; }
+h3 { font: 600 .8rem var(--sans); text-transform: uppercase; letter-spacing: .06em; margin: 1.8rem 0 .4rem; color: var(--mute); }
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 2px; }
+sup.cite a { text-decoration: none; color: var(--accent); font: .7rem var(--sans); }
+.root { color: var(--accent); font-weight: 600; }
+.kbd, code { font: .85em ui-monospace, Menlo, Consolas, monospace; background: var(--panel); padding: .05em .35em; border-radius: 3px; }
+blockquote { margin: 1.4rem 0; padding-left: 1rem; border-left: 2px solid var(--accent); color: var(--mute); font-style: italic; }
+
+/* Panels hold interactive widgets */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; margin: 1.4rem 0; font-family: var(--sans); font-size: .85rem; line-height: 1.45; }
+.panel p { margin: .3rem 0 .7rem; }
+figure { margin: 1.6rem 0; }
+figcaption { font-size: .8rem; color: var(--mute); font-style: italic; margin-top: .3rem; }
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; font: .75rem var(--sans); color: var(--mute); margin-top: .3rem; }
+.legend i { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: -1px; margin-right: .35em; }
+
+/* Buttons and controls */
+button, select {
+  font: 600 .8rem var(--sans); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: .45rem .8rem; cursor: pointer;
+}
+button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button:disabled { opacity: .45; cursor: default; }
+.row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .5rem 0; }
+label { font: .8rem var(--sans); display: inline-flex; gap: .4rem; align-items: center; }
+input[type=range] { width: 8rem; }
+
+/* Checklists (real-world steps) */
+ol.steps { padding-left: 1.2rem; }
+ol.steps li { margin: .55rem 0; }
+ul.done { list-style: none; padding: 0; }
+ul.done li { margin: .4rem 0; display: flex; gap: .55rem; align-items: baseline; }
+
+/* Callouts */
+.ask { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .9rem 0; margin: 2.5rem 0; font-style: italic; }
+.source { background: var(--panel); border-left: 3px solid var(--accent); padding: .8rem 1rem; margin: 2rem 0; }
+.source b { font: 600 .7rem var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--mute); display: block; margin-bottom: .2rem; }
+footer { margin-top: 3.5rem; font: .75rem var(--sans); color: var(--mute); border-top: 1px solid var(--line); padding-top: 1rem; }
+
+@media print {
+  :root { --bg: #fff; --ink: #000; --panel: #f4f4f4; }
+  body { padding: 0; max-width: none; font-size: 11pt; }
+  .panel.interactive, nav.crumbs, .ask, button { display: none !important; }
+  a { text-decoration: none; }
+  h2 { break-after: avoid; }
+  figure, table { break-inside: avoid; }
+}

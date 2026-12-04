@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference · A minor pentatonic</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/fretboard.js"></script>
+<style>
+  table { border-collapse: collapse; width: 100%; font: .85rem var(--sans); margin: 1rem 0; }
+  th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--mute); text-transform: uppercase; font-size: .7rem; letter-spacing: .05em; }
+</style>
+</head>
+<body>
+<nav class="crumbs">Improvising from scratch · Reference · <a href="../lessons/0001-three-notes-one-groove.html">Lesson 1</a></nav>
+
+<h1>A minor pentatonic</h1>
+<p class="subtitle">The home base for improvising over minor-key backing tracks.</p>
+
+<h2>The notes</h2>
+<p><span class="root">A</span> &nbsp;C&nbsp; D&nbsp; E&nbsp; G <span style="color:var(--mute)">(degrees 1, ♭3, 4, 5, ♭7)</span><sup class="cite"><a href="https://justinguitar.com/guitar-lessons/minor-pentatonic-essential-information-sc-301">JG</a></sup></p>
+
+<h2>Box 1 (5th fret)</h2>
+<figure>
+  <div id="box1"></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>A, the root</span><span><i style="background:var(--cell)"></i>other scale notes</span></div>
+</figure>
+
+<table>
+  <tr><th>String</th><th>Frets</th><th>Notes</th></tr>
+  <tr><td>e (1)</td><td>5 · 8</td><td><span class="root">A</span> · C</td></tr>
+  <tr><td>B (2)</td><td>5 · 8</td><td>E · G</td></tr>
+  <tr><td>G (3)</td><td>5 · 7</td><td>C · D</td></tr>
+  <tr><td>D (4)</td><td>5 · 7</td><td>G · <span class="root">A</span></td></tr>
+  <tr><td>A (5)</td><td>5 · 7</td><td>D · E</td></tr>
+  <tr><td>E (6)</td><td>5 · 8</td><td><span class="root">A</span> · C</td></tr>
+</table>
+
+<h2>The three-note cell (lesson 1)</h2>
+<p><span class="root">A</span> (D string 7) · C (G string 5) · D (G string 7). End phrases on A to sound finished; end on C or D to leave a question hanging.</p>
+
+<h2>Practice recipe</h2>
+<ol class="steps">
+  <li><b>Call and response:</b> listen for a bar, answer for a bar. End on A.</li>
+  <li><b>Same rhythm, new notes.</b> Then <b>same notes, new rhythm.</b></li>
+  <li><b>Play, then rest.</b> One bar of phrase, one bar of silence.</li>
+</ol>
+
+<script>
+  const n = (s, f, label) => ({ s, f, label, kind: label === 'A' ? 'root' : 'cell' });
+  Fretboard.render(document.getElementById('box1'), { from: 4, to: 9, label: 'A minor pentatonic box 1', notes: [
+    n(6,5,'A'), n(6,8,'C'), n(5,5,'D'), n(5,7,'E'), n(4,5,'G'), n(4,7,'A'),
+    n(3,5,'C'), n(3,7,'D'), n(2,5,'E'), n(2,8,'G'), n(1,5,'A'), n(1,8,'C') ] });
+</script>
+</body>
+</html>
