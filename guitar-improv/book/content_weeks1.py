@@ -1,5 +1,6 @@
 from engine import *
 from content_front import cite as c, viz
+from content_extra import SKILLS, BLUES
 
 WEEKS = []
 
@@ -16,10 +17,12 @@ def week(n, title, goal, theory, lab, exercises, improv, check, review='', figs=
 {theory}
 {figs}
 {lab}
+<div class="skills"><b>Skills to practise</b><ul>{''.join(f'<li>{x}</li>' for x in SKILLS.get(n, []))}</ul></div>
 <h3>Exercises</h3>
 <ol class="ex">{ex}</ol>
 <h3>Improvise</h3>
 <p>{improv}</p>
+<div class="blues"><b>Blues track</b><div>{BLUES[n]()}</div></div>
 <div class="check"><b>Checkpoint: move on when…</b><ul>{ck}</ul></div>
 {rv}
 </section>''')

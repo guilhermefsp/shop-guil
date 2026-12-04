@@ -125,7 +125,7 @@ def glossary_html():
 def logs_html():
     rows = ''.join('<tr><td></td><td></td><td></td><td></td><td></td></tr>' for _ in range(16))
     rub = ''.join(f'<tr><td>{x}</td><td></td><td></td><td></td></tr>' for x in ['Time and groove', 'Space and phrasing', 'Motif development', 'Landing on chord tones', 'Expression (bends, vibrato, slides)', 'Use of the week’s idea', 'Arc / story', 'Tone and dynamics'])
-    return f'''<section class="chapter appendix" id="logs"><h1>Appendix D · Practice log and solo rubric</h1>
+    return f'''<section class="chapter appendix" id="logs"><h1>Appendix E · Practice log and solo rubric</h1>
 <p>Print this page as often as you need. One line per session. The "felt" column (1–5) is useful: a hard session often means good learning.</p>
 <table class="log"><tr><th style="width:12%">Date</th><th style="width:9%">Week</th><th style="width:10%">Minutes</th><th>What I practised / what I noticed</th><th style="width:9%">Felt 1–5</th></tr>{rows}</table>
 <h2>Solo rubric (weeks 8, 16, 28, 40, 51)</h2>
@@ -134,6 +134,6 @@ def logs_html():
 
 
 def sources_section():
-    return f'''<section class="chapter appendix" id="sources"><h1>Appendix E · Sources and communities</h1>
+    return f'''<section class="chapter appendix" id="sources"><h1>Appendix F · Sources and communities</h1>
 <p>Numbered citations in the text link here. Fret Science material (blog, videos, courses) is by Keith Martin. Its ideas are summarised and cited, not copied; watch the videos for the full explanations. Communities for feedback: the JustinGuitar Community and r/guitarlessons.</p>
 {sources_html()}</section>'''

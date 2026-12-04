@@ -62,11 +62,11 @@ def viz(*steps):
 def title_page():
     return '''
 <section class="cover">
-  <div class="kicker">A one-year course · from zero to neo-soul</div>
+  <div class="kicker">A one-year course · from zero to blues, neo-soul and fusion</div>
   <h1>Improvising on Guitar</h1>
-  <p class="cover-sub">Rectangles, stacks and the neo-soul language of Mateus Asato, built week by week around your own Scale Visualizer</p>
+  <p class="cover-sub">Rectangles, stacks, the blues, and the neo-soul language of Mateus Asato, built week by week around your own Scale Visualizer</p>
   <div class="cover-art">''' + draw_form('A', 'minor pentatonic', 0, 'deg') + '''</div>
-  <p class="cover-note">52 weekly lessons · scale and chord reference · practice logs</p>
+  <p class="cover-note">Second edition · 52 weekly lessons with skills and a parallel blues track · scale, chord and blues reference · practice logs</p>
 </section>'''
 
 
@@ -92,6 +92,7 @@ def front_matter():
 <tr><td>II. The whole neck</td><td>9–16</td><td>Play all five pentatonic forms, connect them, use the major pentatonic and blues scales, and land on target notes.</td></tr>
 <tr><td>III. Chord tones and modes</td><td>17–28</td><td>Hear and use triads, seventh arpeggios and the modes (pentatonic plus two colour notes), and follow chord changes.</td></tr>
 <tr><td>IV. Neo-soul language</td><td>29–40</td><td>Use extended chords, Hendrix-style embellishments, 3rds and 6ths double-stops, slides, hybrid picking and ghost notes, mixing rhythm and lead.</td></tr>
+<tr><td>Blues track</td><td>1–52</td><td>Runs alongside every week: 12-bar form, shuffle, boogie riffs, turnarounds, B.B. King box, major/minor mixing, chord tones and Mixolydian, minor and jazz blues, 9th chords, Chuck Berry double-stops, slow blues.</td></tr>
 <tr><td>V. Fusion colours</td><td>41–52</td><td>Use harmonic and melodic minor, altered and diminished sounds, legato speed bursts, and build whole solos.</td></tr>
 </table>
 
@@ -99,10 +100,10 @@ def front_matter():
 <p>The plan assumes <b>about 45 minutes a day, 5–6 days a week</b>. On busy days, do the 20-minute version: it keeps the habit and the spacing going, and that matters more than any single long session.</p>
 <table class="plan">
 <tr><th>Block</th><th>45 min</th><th>20 min</th><th>What</th></tr>
-<tr><td>1. Warm-up and technique</td><td>5</td><td>3</td><td>This week’s technique item (bends, slides, legato…), slowly and cleanly.</td></tr>
+<tr><td>1. Warm-up and skills</td><td>5</td><td>3</td><td>The week’s <b>Skills to practise</b> box (picking, bends, muting, ear…), slowly and cleanly.</td></tr>
 <tr><td>2. Visualizer lab</td><td>10</td><td>4</td><td>The week’s settings in Scale Visualizer v2: look, then play it on the guitar, then look away and play it again from memory.</td></tr>
 <tr><td>3. Vocabulary</td><td>10</td><td>5</td><td>The week’s exercises with a metronome.</td></tr>
-<tr><td>4. Improvise</td><td>15</td><td>8</td><td>Over a backing track, applying the week’s idea. <b>Record it</b> once a week.</td></tr>
+<tr><td>4. Improvise</td><td>15</td><td>8</td><td>Over a backing track, applying the week’s idea. <b>Alternate days:</b> the main (neo-soul/fusion) task one day, the <b>Blues track</b> task the next. <b>Record</b> once a week.</td></tr>
 <tr><td>5. Review and log</td><td>5</td><td>–</td><td>Replay one older item (the "spaced review" line in each week) and write one line in the practice log (appendix).</td></tr>
 </table>
 <p>Each week also has a <b>spaced review</b> item that brings back an older skill. Coming back to things after a gap feels harder, but it is how skills move into long-term memory. Don’t skip it because it feels "already done".</p>

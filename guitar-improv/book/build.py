@@ -1,7 +1,8 @@
 """Builds book.html; render.js prints it to PDF with Chromium."""
 import re, pathlib
 import content_front as F
-FRONT = F.front_matter() + F.visualizer_chapter()        # cite front matter first so numbers follow reading order
+import content_extra as X  # noqa: E402
+FRONT = F.front_matter() + F.visualizer_chapter() + X.blues_chapter()        # cite front matter first so numbers follow reading order
 import content_weeks1 as W1                               # noqa: E402 (each import registers weeks and cites)
 import content_weeks2  # noqa: E402,F401
 import content_weeks3  # noqa: E402,F401
@@ -55,6 +56,13 @@ nav.toc span.n { display: inline-block; width: 30pt; color: #999; }
 .check { border: 1pt solid #2f7d4f; border-radius: 4pt; padding: 6pt 9pt 3pt; margin: 9pt 0 6pt; font-size: 8.8pt; page-break-inside: avoid; }
 .check > b { color: #2f7d4f; font-size: 7.8pt; text-transform: uppercase; letter-spacing: .08em; }
 .check ul { list-style: none; padding-left: 2pt; margin: 3pt 0 4pt; }
+.skills { border: 1pt solid #c9b8e8; background: #f6f2fc; border-radius: 4pt; padding: 6pt 9pt 3pt; margin: 9pt 0; font-size: 8.8pt; page-break-inside: avoid; }
+.skills > b { font-size: 7.8pt; text-transform: uppercase; letter-spacing: .08em; color: #6b46c1; font-family: Inter, Arial, sans-serif; }
+.skills ul { margin: 3pt 0 4pt; }
+.blues { border: 1pt solid #9db7d9; background: #eef4fb; border-radius: 4pt; padding: 6pt 9pt 5pt; margin: 9pt 0; font-size: 9pt; page-break-inside: avoid; }
+.blues > b { font-size: 7.8pt; text-transform: uppercase; letter-spacing: .08em; color: #1e4e8c; font-family: Inter, Arial, sans-serif; display: block; margin-bottom: 2pt; }
+.blues figure { margin: 5pt 0 0; }
+table.bar12 td, table.bar12 th { text-align: center; font-size: 8pt; padding: 3pt 2pt; }
 .review { font-size: 9pt; color: #555; } .review b { font-size: 8pt; text-transform: uppercase; letter-spacing: .06em; color: #8a5a2b; }
 
 figure { margin: 8pt 0; page-break-inside: avoid; }
@@ -88,14 +96,14 @@ ol.sources { font-size: 8.4pt; } ol.sources li { margin: 3pt 0; page-break-insid
 
 def toc(weeks_html):
     items = ['<li><a href="#intro"><span class="n"></span>How this book works</a></li>',
-             '<li><a href="#visualizer"><span class="n"></span>Your Scale Visualizer: review and v2</a></li>']
+             '<li><a href="#visualizer"><span class="n"></span>Your Scale Visualizer: review and v2</a></li>', '<li><a href="#blues"><span class="n"></span>The blues track</a></li>']
     for chunk in weeks_html:
         m = re.search(r'class="part-num">Part (\w+)</div><h1>([^<]+)</h1>', chunk)
         if m: items.append(f'<li class="p">Part {m.group(1)} · {m.group(2)}</li>'); continue
         m = re.search(r'id="week-(\d+)".*?<h2>(.*?)</h2>', chunk, re.S)
         if m: items.append(f'<li><a href="#week-{m.group(1)}"><span class="n">Wk {m.group(1)}</span>{m.group(2)}</a></li>')
     items += ['<li class="p">Appendices</li>'] + [f'<li><a href="#{i}"><span class="n"></span>{t}</a></li>' for i, t in
-              [('catalog', 'A · Scale catalogue'), ('chordapp', 'B · Chord vocabulary'), ('glossary', 'C · Glossary'), ('logs', 'D · Practice log and rubric'), ('sources', 'E · Sources and communities')]]
+              [('catalog', 'A · Scale catalogue'), ('chordapp', 'B · Chord vocabulary'), ('glossary', 'C · Glossary'), ('skillsapp', 'D · Skills map'), ('logs', 'E · Practice log and rubric'), ('sources', 'F · Sources and communities')]]
     return f'<nav class="toc"><h1>Contents</h1><ol>{"".join(items)}</ol></nav>'
 
 
@@ -103,7 +111,7 @@ def main():
     body = [F.title_page()]
     front = FRONT
     weeks = W1.WEEKS
-    apps = AP.catalog_html() + AP.chords_html() + AP.glossary_html() + AP.logs_html()
+    apps = AP.catalog_html() + AP.chords_html() + AP.glossary_html() + X.skills_chart() + AP.logs_html()
     body += [toc(weeks), front, ''.join(weeks), apps, AP.sources_section()]
     html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Improvising on Guitar: from zero to neo-soul</title>
 <style>{CSS}</style></head><body>{"".join(body)}</body></html>'''
