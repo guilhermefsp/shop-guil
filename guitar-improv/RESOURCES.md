@@ -19,6 +19,13 @@
 - [Wikipedia: Mateus Asato](https://en.wikipedia.org/wiki/Mateus_Asato)
   Background: jazz influences, double-stops, slides, hybrid-picking fingerstyle method. Use for: context only.
 
+- [Fret Science (Keith Martin): YouTube](https://www.youtube.com/@fretscience) · [blog/lessons](https://fretscience.com/lessons)
+  The rectangle-and-stack pentatonic method the learner's Scale Visualizer is built on; also the G–B shift, modes as "pentatonic + 2 notes", hierarchy of notes, triad-based CAGED. Use for: the backbone of every fretboard lesson. Key posts: [The rectangle and the stack](https://fretscience.com/2022/10/30/the-rectangle-and-the-stack), [Break into the box](https://fretscience.com/2022/10/23/break-into-the-box/), [A hierarchy of notes](https://fretscience.com/2022/10/26/a-hierarchy-of-notes/).
+- [Fret Science: Improv 101 course](https://fretscience.com/courses/improv101)
+  Paid course: pentatonic, target notes, chord tones/triads, harmonic & melodic minor. Use for: if the learner wants a structured video course alongside the book.
+- [Fundamental Changes: Neo soul guitar lesson](https://www.fundamental-changes.com/neo-soul-guitar-lesson/) and [Guitar World: neo-soul double-stops](https://guitarworld.com/lessons/neo-soul-doublestop)
+  Neo-soul hammer-on embellishments and double-stops. Use for: Part IV of the book.
+
 ## Wisdom (Communities)
 
 - [JustinGuitar Community](https://community.justinguitar.com/)
@@ -28,5 +35,6 @@
 
 ## Gaps
 
+- fretscience.com and youtube.com are blocked by this cloud environment's network policy, so Fret Science material was verified only through search summaries.
 - No verified transcription source yet for Mateus Asato solos (Guitar Pro has an artist page; quality unverified).
 - Need a trusted source of free backing tracks; lessons currently use the in-browser groove in `assets/backing.js`.

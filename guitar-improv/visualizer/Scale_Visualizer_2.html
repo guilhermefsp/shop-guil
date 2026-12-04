@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scale Visualizer 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1f2937;--mute:#6b7280;--line:#e5e7eb;--board:#fff;--fret:#111;--dot:#111;--dott:#fff;--root:#c8651b;--inlay:#cfcfcf;--rest:#c4c4c4;--rect:#f26b6b;--stack:#6b6bf2;--shift:#e11;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14161a;--ink:#e8e8e5;--mute:#9a9a96;--line:#30343a;--board:#1b1e23;--fret:#d8d8d4;--dot:#ececea;--dott:#111;--inlay:#3a3d42;--rest:#4b4e54}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14161a;--ink:#e8e8e5;--mute:#9a9a96;--line:#30343a;--board:#1b1e23;--fret:#d8d8d4;--dot:#ececea;--dott:#111;--inlay:#3a3d42;--rest:#4b4e54}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;padding:20px;max-width:1100px;margin-inline:auto}
+h1{font:700 1.9rem Oswald,"Arial Narrow",sans-serif;margin:0 0 8px}
+p.sub{margin:0 0 18px;color:var(--mute);max-width:68ch;line-height:1.5;font-size:.95rem}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.top label{display:flex;align-items:center;gap:7px;font-size:.95rem}
+select,button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+button{cursor:pointer}
+button.nav{width:40px}
+button:focus-visible,select:focus-visible{outline:2px solid var(--stack);outline-offset:1px}
+#formLbl{min-width:70px;text-align:center}
+.set{border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.sethead{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;border:0;background:none;padding:14px 18px;font-size:1rem;border-radius:12px}
+.sethead span{color:var(--mute);font-size:.88rem;font-weight:400}
+.setbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px;padding:4px 18px 16px}
+.setbody label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--mute)}
+.setbody label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:.88rem}
+.hide{display:none!important}
+.neck{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:Inter,system-ui,sans-serif}
+h2{text-align:center;font-weight:500;font-size:1.15rem;margin:8px 0 14px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:.88rem}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.dotl{width:14px;height:14px;border-radius:50%;border:1px solid #000}
+.barl{width:24px;height:4px;border-radius:2px;opacity:.8}
+.dash{width:26px;border-top:2px dashed var(--shift)}
+.ringl{width:18px;height:18px;border-radius:50%;border:3px solid #f5c518}
+.drill{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+.drill h3{font:700 1.3rem Oswald,"Arial Narrow",sans-serif;margin:0 0 6px}
+.drow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.drow b{min-width:52px;font-size:.9rem}
+.drow label{display:flex;align-items:center;gap:6px;font-size:.9rem}
+.pill{min-width:46px;padding:8px 10px}
+.pill.on{background:var(--root);color:#fff;border-color:var(--root)}
+#gen{font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 14px;font-weight:600;white-space:nowrap}
+.tab.on{border-bottom-color:var(--root)}
+.fchip{color:#fff;border:0;font-weight:600;padding:6px 14px;border-radius:16px;text-shadow:0 1px 2px #0007}
+.fchip.off{opacity:.3}
+.live{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}
+.cgrp{margin:12px 0}.cgrp>b{display:block;font-size:.78rem;color:var(--mute);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chip{padding:7px 13px;border-radius:18px}
+.chip.on{background:var(--root);color:#fff;border-color:var(--root);font-weight:600}
+.glab{font-size:.75rem;color:var(--mute);margin:0 2px 0 10px}.glab:first-child{margin-left:0}
+.cwrap{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;margin-top:16px}
+.cbig{width:250px}.cbig svg{width:100%}
+.cinfo{flex:1;min-width:260px}
+.cname{font:700 2.4rem Oswald,"Arial Narrow",sans-serif;margin-bottom:6px}
+.cp{display:inline-block;border:1px solid var(--line);border-radius:16px;padding:3px 11px;margin:3px 4px 3px 0;font-size:.95rem}
+.cp.r{border-color:var(--root);color:var(--root);font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:10px;margin-top:12px}
+.ccell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:8px}
+.ccell.cur{border-color:var(--root);box-shadow:0 0 0 2px var(--root)}
+.ccell b{font-size:.95rem}.ccell svg{width:100%}
+.chead{font:700 1.3rem Oswald,"Arial Narrow",sans-serif;margin:22px 0 0}
+.cap{text-align:center;color:var(--mute);font-size:.8rem;margin:14px auto 0;max-width:70ch}
+</style>
+</head>
+<body>
+<h1>Scale Visualizer <small style="font-size:.9rem;color:var(--mute)">v2</small></h1>
+<nav class="tabs" role="tablist"><button role="tab" class="tab on" data-tab="forms" aria-selected="true">Forms</button><button role="tab" class="tab" data-tab="full" aria-selected="false">Full neck</button><button role="tab" class="tab" data-tab="drill" aria-selected="false">Note drill</button><button role="tab" class="tab" data-tab="play" aria-selected="false">Play</button><button role="tab" class="tab" data-tab="chords" aria-selected="false">Chords</button></nav>
+<div id="tab-forms">
+<div class="top">
+ <label>Key <select id="key"></select></label>
+ <label>Scale <select id="scale"></select></label>
+ <span id="nav" style="display:flex;align-items:center;gap:10px"><button class="nav" id="prev" aria-label="Previous form">◀</button><span id="formLbl"></span><button class="nav" id="next" aria-label="Next form">▶</button></span>
+</div>
+<div class="set">
+ <button class="sethead" id="setBtn" aria-expanded="true"><b>Settings</b><span id="sum"></span></button>
+ <div class="setbody" id="setBody">
+  <label>View<select id="view">
+   <option value="pos">In position</option><option value="rect">Rectangles only</option><option value="stack">Stacks only</option>
+   <option value="diag">Diagonal</option><option value="two">Two strings</option><option value="three">Three strings (triads)</option><option value="one">One string</option><option value="nps">Notes per string</option></select></label>
+  <label>Labels<select id="lab"><option value="n">None</option><option value="note">Note names</option><option value="d" selected>Degrees</option></select></label>
+  <label>Color<select id="col"><option value="c">Color notes</option><option value="p">Plain</option></select></label>
+  <label>Frets<select id="neck"><option>12</option><option>15</option><option>17</option><option selected>22</option><option>24</option></select></label>
+  <label data-v="diag">Direction<select id="dir"><option value="up">Rising</option><option value="down">Falling</option></select></label>
+  <label data-v="diag">Band width (frets)<select id="dw"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+  <label data-v="diag">Slope (frets per string)<select id="ds"><option>1</option><option selected>2</option><option>3</option></select></label>
+  <label data-v="two">Strings<select id="pair"><option value="0">6 &amp; 5 (E A)</option><option value="1">5 &amp; 4 (A D)</option><option value="2">4 &amp; 3 (D G)</option><option value="3">3 &amp; 2 (G B)</option><option value="4">2 &amp; 1 (B e)</option></select></label>
+  <label data-v="three">Strings<select id="trio"><option value="0">6 5 4 (E A D)</option><option value="1">5 4 3 (A D G)</option><option value="2">4 3 2 (D G B)</option><option value="3" selected>3 2 1 (G B e)</option></select></label>
+  <label data-v="one">String<select id="str"><option value="0">6 (E)</option><option value="1">5 (A)</option><option value="2">4 (D)</option><option value="3">3 (G)</option><option value="4">2 (B)</option><option value="5">1 (e)</option></select></label>
+  <label data-v="nps">Notes per string<select id="nps"><option>2</option><option selected>3</option><option>4</option></select></label>
+  <label class="chk"><input type="checkbox" id="rest"> Show other scale notes</label>
+  <label class="chk hide" id="cagedBox"><input type="checkbox" id="caged"> Show CAGED chord (yellow rings)</label>
+  <label class="chk hide" id="blueBox"><input type="checkbox" id="blueopt"> Show blues note (blue rings)</label>
+ </div>
+</div>
+<div class="neck" id="wrap"></div>
+<h2 id="title"></h2>
+<div class="legend">
+ <span><i class="dotl" style="background:var(--root)"></i>Root</span>
+ <span><i class="dotl" style="background:var(--dot)"></i>Other scale notes</span>
+ <span><i class="barl" style="background:var(--rect)"></i>Rectangle</span>
+ <span><i class="barl" style="background:var(--stack)"></i>Stack</span>
+ <span><i class="dash"></i>Shift between the G and B strings</span>
+ <span id="cagedLeg" class="hide"><i class="ringl"></i>CAGED chord</span>
+ <span id="blueLeg" class="hide"><i class="dotl" style="background:#1e88e5"></i>Blue note (arrow: one fret outside the form)</span>
+</div>
+<p class="cap" id="cap"></p>
+</div>
+<div id="tab-full" class="hide">
+ <div class="top">
+  <label>Key <select id="fk"></select></label>
+  <label>Scale <select id="fs"></select></label>
+  <label>Overlay <select id="fo"></select></label>
+  <label>Labels <select id="fl"><option value="note">Note names</option><option value="d" selected>Degrees</option><option value="n">None</option></select></label>
+  <label>Frets <select id="fn"><option>12</option><option>15</option><option>17</option><option selected>22</option><option>24</option></select></label>
+ <label><input type="checkbox" id="ffm" checked> Color by form</label>
+ </div>
+ <div class="drow" id="fchips"></div>
+ <div class="neck" id="fwrap"></div>
+ <h2 id="ftitle"></h2>
+ <div class="legend"><span id="fl1"><i class="dotl" style="background:var(--root)"></i>Root</span><span id="fl2"><i class="dotl" style="background:var(--dot)"></i>Scale notes</span><span id="fshared" class="hide"><i class="dotl" style="background:conic-gradient(#e24 0 50%,#28e 50% 100%)"></i>Note shared by neighbouring forms (thick ring = root)</span><span id="fblue" class="hide"><i class="dotl" style="background:#1e88e5"></i>Blue note</span><span id="fovl" class="hide"><i class="ringl" style="border-color:var(--stack)"></i>Overlay scale</span></div>
+ <p class="cap">Every note of the scale across the whole neck, split into the same forms as the Forms tab (Form 1, Form 2, ...). Tap a form to hide or show it. Optionally overlay a second scale in the same key.</p>
+</div>
+<div id="tab-drill" class="hide">
+<section class="drill">
+ <h3>Note drill</h3>
+ <p class="sub" style="margin-bottom:6px">One random line with all 12 notes twice. Find each one on the neck. Tap a note to check where it lives.</p>
+ <div class="drow"><button id="gen">Generate a new line</button> </div>
+ <div id="sets"></div>
+ <div id="chk"></div>
+</section>
+</div>
+<div id="tab-play" class="hide">
+ <div class="top">
+  <button id="gMic" style="font-weight:600">🎤 Start listening</button>
+  <button id="gSkip">Skip</button><button id="gHintBtn">Hint</button><button id="gRestart">Restart</button>
+ </div>
+ <div class="top">
+  <label>Frets <select id="gF"><option value="5">0–5</option><option value="12" selected>0–12</option><option value="17">0–17</option></select></label>
+  <label>Strings <select id="gS"><option value="all">All strings</option><option value="0">6 (E)</option><option value="1">5 (A)</option><option value="2">4 (D)</option><option value="3">3 (G)</option><option value="4">2 (B)</option><option value="5">1 (e)</option></select></label>
+  <label>Notes on staff <select id="gN"><option>3</option><option>4</option><option selected>6</option><option>8</option></select></label>
+  <label>Octave <select id="gO"><option value="any">Any octave</option><option value="exact">Exact octave</option></select></label>
+  <label><input type="checkbox" id="gA"> Add flats and sharps</label>
+  <label><input type="checkbox" id="gNames"> Show note names</label>
+ </div>
+ <div class="cap" style="font-size:.95rem;margin:6px 0 10px"><b id="gMsg">Press “Start listening”, then play the orange note on your guitar.</b> <span id="gHear"></span></div>
+ <div class="neck" id="gStaff"></div>
+ <div class="legend" id="gScore" style="margin-top:12px"></div>
+ <div id="gHintBox"></div>
+ <p class="cap">The computer listens through your microphone (or audio interface). Play one note at a time; when it is right, the staff moves on by itself. A sustained note needs a fresh pluck to count again. If the browser blocks the microphone inside this view, open the page in its own tab.</p>
+</div>
+<div id="tab-chords" class="hide">
+ <div class="top"><label>View <select id="cv"><option value="one">Single chord</option><option value="key">This key · all chord types</option><option value="type">This chord type · all keys</option><option value="all">Full chart (every chord)</option></select></label></div>
+ <div class="cgrp"><b>Root</b><div class="chips" id="cRoots"></div></div>
+ <div class="cgrp"><b>Chord type</b><div class="chips" id="cTypes"></div></div>
+ <div id="cOut"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const SC=[
+["Modes of the major scale","Ionian (major)","1 2 3 4 5 6 7"],["Modes of the major scale","Dorian","1 2 b3 4 5 6 b7"],["Modes of the major scale","Phrygian","1 b2 b3 4 5 b6 b7"],["Modes of the major scale","Lydian","1 2 3 #4 5 6 7"],["Modes of the major scale","Mixolydian","1 2 3 4 5 6 b7"],["Modes of the major scale","Aeolian (natural minor)","1 2 b3 4 5 b6 b7"],["Modes of the major scale","Locrian","1 b2 b3 4 b5 b6 b7"],
+["Minor scales and altered dominants","Harmonic minor","1 2 b3 4 5 b6 7"],["Minor scales and altered dominants","Melodic minor","1 2 b3 4 5 6 7"],["Minor scales and altered dominants","Phrygian dominant","1 b2 3 4 5 b6 b7"],["Minor scales and altered dominants","Mixolydian ♭6","1 2 3 4 5 b6 b7"],["Minor scales and altered dominants","Lydian dominant","1 2 3 #4 5 6 b7"],["Minor scales and altered dominants","Altered","1 b2 b3 3 b5 b6 b7"],
+["Symmetric","Whole tone","1 2 3 #4 #5 b7"],["Symmetric","Diminished (half-whole)","1 b2 b3 3 #4 5 6 b7"],["Symmetric","Diminished (whole-half)","1 2 b3 4 b5 b6 6 7"],
+["Pentatonic and blues","Minor pentatonic","1 b3 4 5 b7"],["Pentatonic and blues","Major pentatonic","1 2 3 5 6"],["Pentatonic and blues","Minor blues","1 b3 4 b5 5 b7"],["Pentatonic and blues","Major blues","1 2 b3 3 5 6"],["Pentatonic and blues","Minor hexatonic","1 2 b3 4 5 b7"],["Pentatonic and blues","Dominant pentatonic 1","1 2 3 5 b7"],["Pentatonic and blues","Dominant pentatonic 2","1 3 4 5 b7"],["Pentatonic and blues","Minor-major pentatonic","1 2 b3 5 6"],
+["Arpeggios","Minor triad","1 b3 5"],["Arpeggios","Major triad","1 3 5"],["Arpeggios","Dominant seventh","1 3 5 b7"],["Arpeggios","Major seventh","1 3 5 7"],["Arpeggios","Minor seventh","1 b3 5 b7"],["Arpeggios","Dominant seventh shell","1 3 b7"],["Arpeggios","Major seventh shell","1 3 7"],["Arpeggios","Minor seventh shell","1 b3 b7"],["Arpeggios","Half-diminished (m7♭5)","1 b3 b5 b7"],["Arpeggios","Diminished seventh","1 b3 b5 bb7"],["Arpeggios","Major sixth","1 3 5 6"],["Arpeggios","Minor sixth","1 b3 5 6"],["Arpeggios","Major ninth","1 3 5 7 9"],["Arpeggios","Minor ninth","1 b3 5 b7 9"],["Arpeggios","Dominant ninth","1 3 5 b7 9"]];
+const KEYS=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const BLUE={'Minor blues':'b5','Major blues':'b3'};
+const BLUEOPT={'Minor pentatonic':'b5','Major pentatonic':'b3'};
+const L=['C','D','E','F','G','A','B'],NAT=[0,2,4,5,7,9,11],OPEN=[40,45,50,55,59,64],SN=['E','A','D','G','B','e'];
+const NS=n=>parseInt(n.replace(/\D/g,''));
+const sem=d=>((NAT[(NS(d)-1)%7]-(d.match(/b/g)||[]).length+(d.match(/#/g)||[]).length)+12)%12;
+function nm(rl,k,s,d){const i=(rl+NS(d)-1)%7,df=((((k+s)%12)-NAT[i]+18)%12)-6;return L[i]+(df>0?'♯'.repeat(df):'♭'.repeat(-df));}
+KEYS.forEach((n,i)=>$('key').add(new Option(n,i)));$('key').value=9;
+let g=null,og;SC.forEach((s,i)=>{if(s[0]!==g){g=s[0];og=document.createElement('optgroup');og.label=g;$('scale').appendChild(og);}og.appendChild(new Option((i+1)+'. '+s[1],i));});
+$('scale').value=16;
+let form=0;
+const CAP={pos:"One form's boxes tiled into a playing position, with the note the boxes leave out filled in. Step through the forms along the neck.",
+rect:"Only the rectangles of this form: strings where two neighbouring notes sit three frets apart.",
+stack:"Only the stacks of this form: strings where two neighbouring notes sit two frets apart.",
+diag:"Every scale note inside a band that slides up (or down) the neck from string to string. Adjust the band width and slope in Settings.",
+two:"Two adjacent strings across the whole neck.",three:"Three adjacent strings across the whole neck. Pick a triad or seventh arpeggio as the scale to see every inversion on that string set.",one:"One string across the whole neck.",nps:"A run of notes per string, continuing up the scale from string to string."};
+const VN={pos:"In position",three:"Three strings",rect:"Rectangles",stack:"Stacks",diag:"Diagonal",two:"Two strings",one:"One string",nps:"Notes per string"};
+
+function render(){
+ const k=+$('key').value,sc=SC[+$('scale').value],degs=sc[2].split(' '),n=degs.length,semis=degs.map(sem);
+ const rl=L.indexOf(KEYS[k][0]),names=degs.map((d,i)=>nm(rl,k,semis[i],d));
+ const map={};semis.forEach((s,i)=>map[s]=i);
+ const view=$('view').value,neck=$('view').value==='diag'?24:+$('neck').value,lab=$('lab').value,color=$('col').value==='c',showRest=$('rest').checked;
+ const blue=BLUE[sc[1]],bd=blue?degs.filter(d=>d!==blue):degs,bs=bd.map(sem),nF=bd.length;
+ if(form>=nF)form=0;
+ const a=(((k+bs[form]-4)%12)+12)%12;
+ const has=p=>map[(((p-k)%12)+12)%12]!==undefined;
+ const nx=p=>{do p++;while(!has(p));return p;};
+ const per=view==='nps'?+$('nps').value:(nF<=5?2:3);
+ const bset=new Set(bs),hasB=p=>bset.has(((p-k)%12+12)%12),HH=view==='nps'?has:hasB,NXX=p=>{do p++;while(!HH(p));return p;};
+ const run=(pp=per,oc=0)=>{let p=40+a+oc;while(!HH(p))p++;const o=[[],[],[],[],[],[]];let low=false;
+  for(let s=0;s<6;s++)for(let i=0;i<pp;i++){const f=p-OPEN[s];if(f<0)low=true;if(f>=0&&f<=neck)o[s].push(f);p=NXX(p);}
+  if(low&&!oc&&a+12<=neck)return run(pp,12);
+  if(blue&&pp===per&&view!=='nps'){const all=o.flat();if(all.length){const lo=Math.min(...all),hi=Math.max(...all),bsm=sem(blue);for(let s=0;s<6;s++)for(let f=Math.max(0,lo);f<=Math.min(hi,neck);f++)if(((OPEN[s]+f-k)%12+12)%12===bsm&&!o[s].includes(f))o[s].push(f);o.forEach(x=>x.sort((u,v)=>u-v));}}
+  return o;};
+ let sel=[[],[],[],[],[],[]];const bands=[];
+ const whole=s=>{for(let f=0;f<=neck;f++)if(has(OPEN[s]+f))sel[s].push(f);};
+ if(view==='pos'||view==='nps')sel=run();
+ else if(view==='rect'||view==='stack'){const r=run(),want=view==='rect'?3:2;
+  r.forEach((fs0,s)=>{const fs=blue?fs0.filter(f=>((OPEN[s]+f-k)%12+12)%12!==sem(blue)):fs0;for(let i=1;i<fs.length;i++)if(fs[i]-fs[i-1]===want){sel[s]=fs0;break;}});}
+ else if(view==='diag'){const up=$('dir').value==='up',w=+$('dw').value,sl=+$('ds').value;
+  for(let s=0;s<6;s++){const lo=a+sl*(up?s:5-s);bands[s]=[lo,lo+w-1];for(let f=Math.max(0,lo);f<=Math.min(neck,lo+w-1);f++)if(has(OPEN[s]+f))sel[s].push(f);}}
+ else if(view==='two'){const p=+$('pair').value;whole(p);whole(p+1);}
+ else if(view==='three'){const p=+$('trio').value;whole(p);whole(p+1);whole(p+2);}
+ else whole(+$('str').value);
+ // CAGED
+ const pent=SC[+$('scale').value][0]==='Pentatonic and blues'&&view!=='two'&&view!=='three'&&view!=='one';
+ $('cagedBox').classList.toggle('hide',!pent);
+ const bOK=!!BLUEOPT[sc[1]]&&view!=='two'&&view!=='three'&&view!=='one';
+ $('blueBox').classList.toggle('hide',!bOK);
+ const bnotes=[],bouts=[],bdeg0=blue||(bOK&&$('blueopt').checked?BLUEOPT[sc[1]]:null);
+ if(bdeg0&&view!=='two'&&view!=='three'&&view!=='one'){const bsm=sem(bdeg0),all=sel.map((fs,s)=>fs.filter(f=>((OPEN[s]+f-k)%12+12)%12!==bsm)).flat();
+  if(all.length)for(let s=0;s<6;s++){const lo=view==='diag'?bands[s][0]:Math.min(...all),hi=view==='diag'?bands[s][1]:Math.max(...all);
+   for(let f=Math.max(0,lo-1);f<=Math.min(hi+1,neck);f++)if(((OPEN[s]+f-k)%12+12)%12===bsm){if(f>=lo&&f<=hi){if(!blue)bnotes.push([s,f]);}else bouts.push([s,f,f<lo?'→':'←']);}}}
+ let chord=null,cname='',minor=false;
+ if(pent&&$('caged').checked){
+  minor=degs.includes('b3')&&!degs.includes('3');const ref=run(nF<=5?2:3);
+  const TP=minor?{E:[0,[0,2,2,0,0,0]],A:[1,[null,0,2,2,1,0]],G:[0,[0,-2,-3,-3,-4,0]],C:[1,[null,0,-2,-3,-2,-4]],D:[2,[null,null,0,2,3,1]]}
+   :{E:[0,[0,2,2,1,0,0]],A:[1,[null,0,2,2,2,0]],G:[0,[0,-1,-3,-3,-3,0]],C:[1,[null,0,-1,-3,-2,-3]],D:[2,[null,null,0,2,3,2]]};
+  let best=-1;
+  for(const [sn,[rs,tp]] of Object.entries(TP)){const r0=(((k-OPEN[rs])%12)+12)%12;
+   for(const r of [r0,r0+12]){const fr=tp.map(o=>o===null?null:r+o);
+    if(fr.some(f=>f!==null&&(f<0||f>neck)))continue;
+    const hit=fr.reduce((c,f,s)=>c+(f!==null&&ref[s].includes(f)?1:0),0),sc0=hit/fr.filter(f=>f!==null).length+hit/100;
+    if(sc0>best){best=sc0;chord=fr;cname=sn;}}}
+ }
+ $('cagedLeg').classList.toggle('hide',!chord);
+ $('blueLeg').classList.toggle('hide',!blue&&!bnotes.length&&!bouts.length);
+ // UI state
+ document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('hide',e.dataset.v!==view));
+ $('nav').style.display=(view==='two'||view==='three'||view==='one')?'none':'flex';
+ $('formLbl').textContent='Form '+(form+1);
+ $('sum').textContent=[VN[view],{n:'No labels',note:'Note names',d:'Degrees'}[lab],color?'Color notes':'Plain',neck+' frets'].join(' · ');
+ $('title').textContent=KEYS[k]+' '+sc[1]+' — '+((view==='two'||view==='three'||view==='one')?VN[view]:'Form '+(form+1))+(chord?' · '+KEYS[k]+(minor?'m':'')+' chord, '+cname+' shape':'');
+ $('cap').textContent=CAP[view];
+ // drawing
+ const FW=52,ML=46,RH=32,T=26,W=ML+neck*FW+18,H=T+5*RH+52;
+ const y=s=>T+(5-s)*RH,cx=f=>f===0?ML-20:ML+(f-.5)*FW;
+ let o=`<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--shift)"/></marker></defs>`;
+ o+=`<rect x="${ML}" y="${T}" width="${neck*FW}" height="${5*RH}" fill="var(--board)"/>`;
+ [3,5,7,9,15,17,19,21].forEach(f=>{if(f<=neck)o+=`<circle cx="${cx(f)}" cy="${T+2.5*RH}" r="6" fill="var(--inlay)"/>`});
+ [12,24].forEach(f=>{if(f<=neck)o+=`<circle cx="${cx(f)}" cy="${T+1.5*RH}" r="6" fill="var(--inlay)"/><circle cx="${cx(f)}" cy="${T+3.5*RH}" r="6" fill="var(--inlay)"/>`});
+ for(let f=0;f<=neck;f++)o+=`<line x1="${ML+f*FW}" x2="${ML+f*FW}" y1="${T}" y2="${T+5*RH}" stroke="var(--fret)" stroke-width="${f?1:2}"/>`;
+ for(let s=0;s<6;s++){o+=`<line x1="${ML}" x2="${ML+neck*FW}" y1="${y(s)}" y2="${y(s)}" stroke="var(--fret)" stroke-width="${1+(5-s)*.3}"/><text x="14" y="${y(s)+4}" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">${SN[s]}</text>`;}
+ [3,5,7,9,12,15,17,19,21,24].forEach(f=>{if(f<=neck)o+=`<text x="${cx(f)}" y="${H-12}" font-size="15" text-anchor="middle" fill="var(--ink)">${f}</text>`});
+ const my=T+RH*1.5;
+ o+=`<line x1="${ML-30}" x2="${ML+neck*FW}" y1="${my}" y2="${my}" stroke="var(--shift)" stroke-width="3" stroke-dasharray="16 9"/>`;
+ o+=`<line x1="${ML+30}" y1="${my+10}" x2="${ML+86}" y2="${my-10}" stroke="var(--shift)" stroke-width="2.5" marker-start="url(#ah)" marker-end="url(#ah)"/>`;
+ bands.forEach((r,s)=>{const lo=Math.max(0,r[0]),hi=Math.min(neck,r[1]);if(lo>hi)return;const x1=lo===0?ML-32:ML+(lo-1)*FW+2,x2=ML+hi*FW-2;
+  o+=`<rect x="${x1}" y="${y(s)-15}" width="${x2-x1}" height="30" rx="15" fill="var(--stack)" opacity=".12" stroke="var(--stack)" stroke-opacity=".35"/>`;});
+ for(let s=0;s<6;s++){const fs=blue?sel[s].filter(f=>((OPEN[s]+f-k)%12+12)%12!==sem(blue)):sel[s];for(let i=1;i<fs.length;i++){const d=fs[i]-fs[i-1];if(d!==2&&d!==3)continue;
+  o+=`<line x1="${cx(fs[i-1])}" x2="${cx(fs[i])}" y1="${y(s)}" y2="${y(s)}" stroke="${d===3?'var(--rect)':'var(--stack)'}" stroke-width="7" stroke-linecap="round" opacity=".8"/>`;}}
+ for(let s=0;s<6;s++)for(let f=0;f<=neck;f++){
+  const i=map[(((OPEN[s]+f-k)%12)+12)%12];if(i===undefined)continue;
+  const on=sel[s].includes(f),root=i===0;if(!on&&!showRest)continue;
+  const isB=blue&&degs[i]===blue,fill=on?(root&&color?'var(--root)':isB&&color?'#1e88e5':'var(--dot)'):'none';
+  const txt=lab==='note'?names[i]:lab==='d'?degs[i]:'';
+  if(on)o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="12.5" fill="${fill}" stroke="#000" stroke-width="1"/>`+(txt?`<text x="${cx(f)}" y="${y(s)+4}" font-size="11" font-weight="600" text-anchor="middle" fill="${(root||isB)&&color?'#fff':'var(--dott)'}">${txt}</text>`:'');
+  else o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="7" fill="none" stroke="${root&&color?'var(--root)':'var(--rest)'}" stroke-width="1.5"/>`;
+ }
+ bouts.forEach(([s,f,ar])=>{o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="12.5" fill="#8ed1e0" stroke="#4aa3bd"/><text x="${cx(f)}" y="${y(s)+5}" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">${ar}</text>`;});
+ if(bnotes.length){const bdeg=BLUEOPT[sc[1]],bnm=nm(rl,k,sem(bdeg),bdeg);bnotes.forEach(([s,f])=>{
+  o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="12.5" fill="#1e88e5" stroke="#000"/>`+(lab==='n'?'':`<text x="${cx(f)}" y="${y(s)+4}" font-size="11" font-weight="600" text-anchor="middle" fill="#fff">${lab==='note'?bnm:bdeg}</text>`)+`<circle cx="${cx(f)}" cy="${y(s)}" r="17" fill="none" stroke="#1e88e5" stroke-width="3.5"/>`;});}
+ if(chord)chord.forEach((f,s)=>{if(f===null)return;
+  if(!sel[s].includes(f))o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="5" fill="#f5c518" stroke="#000"/>`;
+  o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="17" fill="none" stroke="#f5c518" stroke-width="3.5"/>`;});
+ $('wrap').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${$('title').textContent}">${o}</svg>`;
+}
+const nn=()=>{const s=SC[+$('scale').value],d=s[2].split(' ');return BLUE[s[1]]?d.length-1:d.length;};
+$('prev').onclick=()=>{form=(form+nn()-1)%nn();render()};
+$('next').onclick=()=>{form=(form+1)%nn();render()};
+$('setBtn').onclick=()=>{const h=$('setBody').classList.toggle('hide');$('setBtn').setAttribute('aria-expanded',!h)};
+document.querySelectorAll('select,input').forEach(e=>e.onchange=render);
+const NN=['C','C♯/D♭','D','D♯/E♭','E','F','F♯/G♭','G','G♯/A♭','A','A♯/B♭','B'];
+function gen(){let h='';
+ for(let i=1;i<=1;i++){let a;for(let t=0;t<500;t++){a=[...Array(12).keys(),...Array(12).keys()];for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]];}if(a.every((v,j)=>!j||v!==a[j-1]))break;}
+  h+=`<div class="drow"><b>Line</b>`+a.map(p=>`<button class="pill" data-pc="${p}">${pk(p)}</button>`).join('')+`<button class="stf" data-r="${i}">Staff</button></div>`;}
+ $('sets').innerHTML=h;$('chk').innerHTML='';
+ $('sets').querySelectorAll('.pill').forEach(b=>b.onclick=()=>showNote(+b.dataset.pc,b));
+ $('sets').querySelectorAll('.stf').forEach(b=>b.onclick=()=>showSet(b));
+ const f0=$('sets').querySelector('.stf');if(f0)showSet(f0);}
+let curPc=null,curName='';
+const pk=p=>{const n=NN[p].split('/');return n[Math.random()<.5?0:n.length-1]};
+const parseN=nm=>({li:L.indexOf(nm[0]),acc:nm.includes('♯')?1:nm.includes('♭')?-1:0});
+function noteItems(name){const {li,acc}=parseN(name),neck=+$('neck').value,it=[];
+ for(let o=2;o<=8;o++){const p=12*(o+1)+NAT[li]+acc;if(p>=52&&p<=76+neck)it.push({st:o*7+li,acc});}
+ return it;}
+function staffSvg(it){
+ const LS=10,B=100,yb=st=>B-(st-30)*LS/2,n=it.length,W=90+n*58;
+ const mx=Math.max(...it.map(i=>i.st),38),mn=Math.min(...it.map(i=>i.st),30),top=yb(mx)-38,H=yb(mn)+38-top;
+ let o='';
+ for(let st=30;st<=38;st+=2)o+=`<line x1="8" x2="${W-8}" y1="${yb(st)}" y2="${yb(st)}" stroke="var(--fret)"/>`;
+ o+=`<text x="12" y="${yb(30)+8}" font-size="46" fill="var(--ink)" font-family="'Noto Music','Segoe UI Symbol','Apple Symbols',serif">𝄞</text>`;
+ it.forEach((i,k)=>{const x=80+k*58,y=yb(i.st);
+  for(let s=28;s>=i.st;s-=2)o+=`<line x1="${x-13}" x2="${x+13}" y1="${yb(s)}" y2="${yb(s)}" stroke="var(--fret)"/>`;
+  for(let s=40;s<=i.st;s+=2)o+=`<line x1="${x-13}" x2="${x+13}" y1="${yb(s)}" y2="${yb(s)}" stroke="var(--fret)"/>`;
+  if(i.acc)o+=`<text x="${x-26}" y="${y+7}" font-size="22" fill="var(--ink)">${i.acc>0?'♯':'♭'}</text>`;
+  o+=`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="5.2" fill="var(--ink)" transform="rotate(-20 ${x} ${y})"/>`;
+  o+=i.st<34?`<line x1="${x+7}" x2="${x+7}" y1="${y-1}" y2="${y-33}" stroke="var(--ink)" stroke-width="1.6"/>`:`<line x1="${x-7}" x2="${x-7}" y1="${y+1}" y2="${y+33}" stroke="var(--ink)" stroke-width="1.6"/>`;});
+ return `<svg width="${W}" height="${H}" viewBox="0 ${top} ${W} ${H}" role="img" aria-label="Notes on the staff">${o}</svg>`;}
+function showSet(btn){const row=btn.parentElement;
+ const it=[...row.querySelectorAll('.pill')].map(b=>{const {li,acc}=parseN(b.textContent);return {st:28+li,acc};});
+ document.querySelectorAll('#sets .pill').forEach(b=>b.classList.remove('on'));
+ $('chk').innerHTML=`<p class="cap" style="margin:12px 0 6px">${row.querySelector('b').textContent} on the staff</p><div class="neck">${staffSvg(it.slice(0,12))}${staffSvg(it.slice(12))}</div><p class="cap" style="margin:4px 0 0">Treble clef, notes placed in the octave starting at middle C.</p>`;}
+function showNote(pc,btn){curPc=pc;if(btn)curName=btn.textContent;
+ document.querySelectorAll('#sets .pill').forEach(b=>b.classList.toggle('on',+b.dataset.pc===pc));
+ const neck=+$('neck').value,FW=46,ML=40,RH=28,T=18,W=ML+neck*FW+16,H=T+5*RH+36,y=s=>T+(5-s)*RH,cx=f=>f===0?ML-20:ML+(f-.5)*FW;
+ let o=`<rect x="${ML}" y="${T}" width="${neck*FW}" height="${5*RH}" fill="var(--board)"/>`;
+ for(let f=0;f<=neck;f++)o+=`<line x1="${ML+f*FW}" x2="${ML+f*FW}" y1="${T}" y2="${T+5*RH}" stroke="var(--fret)" stroke-width="${f?1:2}"/>`;
+ for(let s=0;s<6;s++)o+=`<line x1="${ML}" x2="${ML+neck*FW}" y1="${y(s)}" y2="${y(s)}" stroke="var(--fret)" stroke-width="${1+(5-s)*.3}"/><text x="14" y="${y(s)+4}" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">${SN[s]}</text>`;
+ for(let s=0;s<6;s++)for(let f=0;f<=neck;f++)if((OPEN[s]+f)%12===pc)o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="11" fill="var(--root)" stroke="#000"/>`;
+ [3,5,7,9,12,15,17,19,21,24].forEach(f=>{if(f<=neck)o+=`<text x="${cx(f)}" y="${H-10}" font-size="14" text-anchor="middle" fill="var(--ink)">${f}</text>`});
+ $('chk').innerHTML=`<p class="cap" style="margin:12px 0 6px">Every <b>${curName}</b> on the neck</p><div class="neck"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="All positions of ${curName}">${o}</svg></div><p class="cap" style="margin:16px 0 6px">On the staff</p><div class="neck">${staffSvg(noteItems(curName))}</div><p class="cap" style="margin:4px 0 0">Treble clef, written pitch: one note per octave across the neck. The guitar sounds one octave lower than written.</p>`;}
+$('gen').onclick=gen;
+// ===== Play: listen and play =====
+const SH=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],mName=m=>SH[m%12]+(Math.floor(m/12)-1);
+const G={q:[],ok:0,bad:0,streak:0,best:0,times:[],armed:true,lastEval:-1,hist:[],t0:0,badUntil:0,busy:false,hint:false,mic:false};
+let gCtx=null,gAn=null,gBuf=null,gStream=null,gRaf=0,gLast=0,gPrev=0;
+const gMax=()=>+$('gF').value;
+function gPool(){const st=$('gS').value==='all'?[0,1,2,3,4,5]:[+$('gS').value],set=new Set();
+ st.forEach(s=>{for(let f=0;f<=gMax();f++){const m=OPEN[s]+f;if($('gA').checked||NAT.includes(m%12))set.add(m);}});return [...set].sort((a,b)=>a-b);}
+function gStepOf(m){const w=m+12,pc=w%12,nat=NAT.includes(pc),li=nat?NAT.indexOf(pc):NAT.indexOf(pc-1);return (Math.floor((w-NAT[li]-(nat?0:1))/12)-1)*7+li;}
+function gSpell(m){const w=m+12,pc=w%12;let li,acc=0;
+ if(NAT.includes(pc))li=NAT.indexOf(pc);else if(Math.random()<.5){li=NAT.indexOf(pc-1);acc=1;}else{li=NAT.indexOf(pc+1);acc=-1;}
+ return {midi:m,st:(Math.floor((w-acc-NAT[li])/12)-1)*7+li,acc,name:L[li]+(acc>0?'♯':acc<0?'♭':''),state:''};}
+function gNext(){const p=gPool(),last=G.q.length?G.q[G.q.length-1].midi:-1;let m;do{m=p[Math.floor(Math.random()*p.length)];}while(p.length>1&&m===last);return gSpell(m);}
+function gReset(){G.q=[];for(let i=0;i<+$('gN').value;i++)G.q.push(gNext());G.t0=performance.now();G.busy=false;G.armed=true;G.lastEval=-1;gRender();}
+function gRender(){
+ const q=G.q,N=q.length,yb=st=>100-(st-30)*5,W=110+N*66,names=$('gNames').checked,p=gPool();
+ const mx=Math.max(gStepOf(p[p.length-1])+1,38),mn=Math.min(gStepOf(p[0])-1,30),top=yb(mx)-40,H=yb(mn)+40-top+(names?16:0),now=performance.now();
+ let o='';
+ for(let st=30;st<=38;st+=2)o+=`<line x1="8" x2="${W-8}" y1="${yb(st)}" y2="${yb(st)}" stroke="var(--fret)"/>`;
+ o+=`<text x="12" y="${yb(30)+8}" font-size="46" fill="var(--ink)" font-family="'Noto Music','Segoe UI Symbol','Apple Symbols',serif">𝄞</text>`;
+ q.forEach((n,k)=>{const x=100+k*66,y=yb(n.st),ok=n.state==='ok',bad=k===0&&now<G.badUntil,col=ok?'#16a34a':bad?'#dc2626':k===0?'var(--root)':'var(--ink)';
+  if(k===0)o+=`<rect x="${x-30}" y="${top+4}" width="60" height="${H-8}" rx="10" fill="${col}" opacity=".12"/>`;
+  const led=s=>`<line x1="${x-14}" x2="${x+14}" y1="${yb(s)}" y2="${yb(s)}" stroke="var(--fret)"/>`;
+  for(let s=28;s>=n.st;s-=2)o+=led(s);
+  for(let s=40;s<=n.st;s+=2)o+=led(s);
+  if(n.acc)o+=`<text x="${x-27}" y="${y+7}" font-size="22" fill="${col}">${n.acc>0?'♯':'♭'}</text>`;
+  o+=`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="5.2" fill="${col}" transform="rotate(-20 ${x} ${y})"/>`;
+  o+=n.st<34?`<line x1="${x+7}" x2="${x+7}" y1="${y-1}" y2="${y-33}" stroke="${col}" stroke-width="1.6"/>`:`<line x1="${x-7}" x2="${x-7}" y1="${y+1}" y2="${y+33}" stroke="${col}" stroke-width="1.6"/>`;
+  if(names)o+=`<text x="${x}" y="${top+H-4}" font-size="13" text-anchor="middle" fill="var(--mute)">${n.name}</text>`;});
+ $('gStaff').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 ${top} ${W} ${H}" role="img" aria-label="Notes to play">${o}</svg>`;
+ const ts=G.times.slice(-10),avg=ts.length?(ts.reduce((a,b)=>a+b,0)/ts.length).toFixed(1):'–';
+ $('gScore').innerHTML=`<span>Correct: <b>${G.ok}</b></span><span>Streak: <b>${G.streak}</b> (best ${G.best})</span><span>Misses: <b>${G.bad}</b></span><span>Avg time: <b>${avg}s</b></span>`;
+ gHint();}
+function gHint(){const b=$('gHintBox');if(!G.hint||!G.q.length){b.innerHTML='';return;}
+ const t=G.q[0],mf=gMax(),FW=46,ML=40,RH=28,T=14,W=ML+mf*FW+14,H=T+5*RH+28,y=s=>T+(5-s)*RH,cx=f=>f===0?ML-18:ML+(f-.5)*FW;
+ let o=`<rect x="${ML}" y="${T}" width="${mf*FW}" height="${5*RH}" fill="var(--board)"/>`;
+ for(let f=0;f<=mf;f++)o+=`<line x1="${ML+f*FW}" x2="${ML+f*FW}" y1="${T}" y2="${T+5*RH}" stroke="var(--fret)" stroke-width="${f?1:2}"/>`;
+ for(let s=0;s<6;s++)o+=`<line x1="${ML}" x2="${ML+mf*FW}" y1="${y(s)}" y2="${y(s)}" stroke="var(--fret)"/><text x="14" y="${y(s)+4}" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">${SN[s]}</text>`;
+ for(let s=0;s<6;s++)for(let f=0;f<=mf;f++){const m=OPEN[s]+f;if(m%12!==t.midi%12)continue;
+  o+=m===t.midi?`<circle cx="${cx(f)}" cy="${y(s)}" r="11" fill="var(--root)" stroke="#000"/>`:`<circle cx="${cx(f)}" cy="${y(s)}" r="8" fill="none" stroke="var(--rest)" stroke-width="2"/>`;}
+ for(let f=1;f<=mf;f++)if([3,5,7,9,12,15,17].includes(f))o+=`<text x="${cx(f)}" y="${H-8}" font-size="13" text-anchor="middle" fill="var(--ink)">${f}</text>`;
+ b.innerHTML=`<p class="cap" style="margin:14px 0 4px">Where <b>${t.name}</b> lives (orange = the octave on the staff, grey = other octaves)</p><div class="neck"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${o}</svg></div>`;}
+function yin(x,sr){const W=x.length>>1,tmax=Math.min(W-1,Math.floor(sr/65)),tmin=Math.floor(sr/1400),d=new Float32Array(tmax+2);
+ for(let t=1;t<=tmax;t++){let s=0;for(let j=0;j<W;j++){const df=x[j]-x[j+t];s+=df*df;}d[t]=s;}
+ let run=0;d[0]=1;for(let t=1;t<=tmax;t++){run+=d[t];d[t]=run>0?d[t]*t/run:1;}
+ let t=tmin;for(;t<=tmax;t++){if(d[t]<0.12){while(t+1<=tmax&&d[t+1]<d[t])t++;break;}}
+ if(t>tmax)return -1;
+ const a=d[t-1],b=d[t],c=t+1<=tmax?d[t+1]:b,den=a-2*b+c,sh=den?(a-c)/(2*den):0;
+ return sr/(t+(isFinite(sh)?sh:0));}
+function gEval(midi){const t=G.q[0],ex=$('gO').value==='exact',ok=ex?midi===t.midi:midi%12===t.midi%12;
+ if(ok){G.ok++;G.streak++;G.best=Math.max(G.best,G.streak);G.times.push((performance.now()-G.t0)/1000);t.state='ok';G.busy=true;$('gMsg').textContent='✓ Correct! '+t.name;gRender();
+  setTimeout(()=>{G.q.shift();G.q.push(gNext());G.t0=performance.now();G.busy=false;G.armed=false;gRender();},380);}
+ else{G.bad++;G.streak=0;G.badUntil=performance.now()+500;$('gMsg').textContent='✗ That was '+mName(midi)+'. Look for '+(ex?mName(t.midi):t.name)+'.';gRender();setTimeout(gRender,520);}}
+function gLoop(ts){gRaf=requestAnimationFrame(gLoop);if(!gAn||ts-gLast<40)return;gLast=ts;
+ gAn.getFloatTimeDomainData(gBuf);let s=0;for(let i=0;i<gBuf.length;i++)s+=gBuf[i]*gBuf[i];const rms=Math.sqrt(s/gBuf.length);
+ const onset=rms>gPrev*1.8&&rms>0.03;gPrev=gPrev*.8+rms*.2;
+ let midi=-1,f=-1;
+ if(rms>0.008){f=yin(gBuf,gCtx.sampleRate);if(f>60&&f<1400)midi=Math.round(69+12*Math.log2(f/440));}
+ if(rms<0.012||onset)G.armed=true;
+ G.hist.push(midi);if(G.hist.length>3)G.hist.shift();
+ const stable=G.hist.length===3&&midi>0&&G.hist.every(v=>v===midi);
+ if(midi>0){const c=Math.round(100*(69+12*Math.log2(f/440)-midi));$('gHear').textContent='Hearing '+mName(midi)+' ('+(c>0?'+':'')+c+'¢)';}else $('gHear').textContent=rms>0.008?'…':'';
+ if(stable&&!G.busy){if(midi!==G.lastEval)G.armed=true;if(G.armed){G.armed=false;G.lastEval=midi;gEval(midi);}}}
+async function gStart(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('gMsg').textContent='This browser cannot use the microphone here. Try opening the page in its own tab.';return;}
+ try{gStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
+ catch(e){$('gMsg').textContent='Microphone blocked ('+(e.name||'error')+'). Allow it in the browser, or open the page in its own tab.';return;}
+ gCtx=new (window.AudioContext||window.webkitAudioContext)();await gCtx.resume();
+ gAn=gCtx.createAnalyser();gAn.fftSize=4096;gCtx.createMediaStreamSource(gStream).connect(gAn);gBuf=new Float32Array(gAn.fftSize);
+ G.mic=true;G.hist=[];G.armed=true;G.lastEval=-1;G.t0=performance.now();$('gMic').textContent='⏹ Stop listening';$('gMic').classList.add('live');
+ $('gMsg').textContent='Listening… play the orange note.';gLoop(0);}
+function gStop(){if(gRaf)cancelAnimationFrame(gRaf);gRaf=0;if(gStream)gStream.getTracks().forEach(t=>t.stop());gStream=null;
+ if(gCtx){gCtx.close();gCtx=null;}gAn=null;G.mic=false;$('gMic').textContent='🎤 Start listening';$('gMic').classList.remove('live');$('gHear').textContent='';}
+$('gMic').onclick=()=>G.mic?gStop():gStart();
+$('gSkip').onclick=()=>{if(G.busy)return;G.q.shift();G.q.push(gNext());G.t0=performance.now();G.streak=0;G.armed=false;gRender();};
+$('gHintBtn').onclick=()=>{G.hint=!G.hint;$('gHintBtn').textContent=G.hint?'Hide hint':'Hint';gHint();};
+$('gRestart').onclick=()=>{G.ok=G.bad=G.streak=G.best=0;G.times=[];$('gMsg').textContent=G.mic?'Listening… play the orange note.':'Press “Start listening”, then play the orange note on your guitar.';gReset();};
+['gF','gS','gN','gA'].forEach(id=>$(id).onchange=gReset);
+['gO','gNames'].forEach(id=>$(id).onchange=gRender);
+gReset();
+// ===== Chords tab =====
+const CT=[['maj','Major','',['1','3','5'],'Triads'],['m','Minor','m',['1','b3','5'],'Triads'],['dim','dim','dim',['1','b3','b5'],'Triads'],['aug','+','+',['1','3','#5'],'Triads'],['sus4','sus4','sus4',['1','4','5'],'Triads'],['6','6','6',['1','3','5','6'],'Sixths'],['m6','m6','m6',['1','b3','5','6'],'Sixths'],['7','7','7',['1','3','5','b7'],'Sevenths'],['m7','m7','m7',['1','b3','5','b7'],'Sevenths'],['maj7','maj7','maj7',['1','3','5','7'],'Sevenths'],['9','9','9',['1','3','5','b7','9'],'Extended'],['m9','m9','m9',['1','b3','b7','9'],'Extended'],['maj9','maj9','maj9',['1','3','7','9'],'Extended'],['69','6/9','6/9',['1','3','6','9','5'],'Extended'],['m11','m11','m11',['1','11','b7','b3','5'],'Extended'],['13','13','13',['1','b7','3','13'],'Extended'],['7s9','7♯9','7♯9',['1','3','b7','#9'],'Extended'],['m7b5','m7♭5','m7♭5',['1','b3','b5','b7'],'Altered & diminished'],['dim7','dim7','dim7',['1','b5','bb7','b3'],'Altered & diminished']];
+const ROOTS=[8,9,10,11,0,1,2,3,4,5,6,7];
+const FAM={
+ E:{rs:0,sh:{maj:[0,2,2,1,0,0],m:[0,2,2,0,0,0],'7':[0,2,0,1,0,0],m7:[0,2,0,0,0,0],maj7:[0,2,1,1,0,0],'6':[0,2,2,1,2,0],m6:[0,2,2,0,2,0],'9':[0,2,0,1,0,2],sus4:[0,2,2,2,0,0],aug:[0,3,2,1,1,0],'13':[0,null,0,1,2,null],m7b5:[0,null,0,0,-1,null]}},
+ A:{rs:1,sh:{maj:[null,0,2,2,2,0],m:[null,0,2,2,1,0],'7':[null,0,2,0,2,0],m7:[null,0,2,0,1,0],maj7:[null,0,2,1,2,0],'6':[null,0,2,2,2,2],m6:[null,0,2,2,1,2],'9':[null,0,-1,0,0,0],sus4:[null,0,2,2,3,0],aug:[null,0,3,2,2,1],dim:[null,0,1,2,1,null],m9:[null,0,-2,0,0,null],maj9:[null,0,-1,1,0,null],'69':[null,0,-1,-1,0,0],m11:[null,0,0,0,1,0],'7s9':[null,0,-1,0,1,null],m7b5:[null,0,1,0,1,null],dim7:[null,0,1,-1,1,null]}},
+ C:{rs:1,sh:{maj:[null,0,-1,-3,-2,-3],'7':[null,0,-1,0,-2,-3],maj7:[null,0,-1,-3,-3,-3],'6':[null,0,-1,-1,-2,-3],sus4:[null,0,0,-3,-2,-2],aug:[null,0,-1,-2,-2,-3]}},
+ G:{rs:0,sh:{maj:[0,-1,-3,-3,-3,0],'7':[0,-1,-3,-3,-3,-2],maj7:[0,-1,-3,-3,-3,-1],'6':[0,-1,-3,-3,-3,-3],sus4:[0,0,-3,-3,-2,0],aug:[0,-1,-2,-3,-3,0]}},
+ D:{rs:2,sh:{maj:[null,null,0,2,3,2],m:[null,null,0,2,3,1],'7':[null,null,0,2,1,2],m7:[null,null,0,2,1,1],maj7:[null,null,0,2,2,2],'6':[null,null,0,2,0,2],m6:[null,null,0,2,0,1],sus4:[null,null,0,2,3,3],aug:[null,null,0,3,3,2],dim:[null,null,0,1,3,1]}}};
+let cK=9,cT='maj',cAC=null;
+const tInfo=t=>CT.find(x=>x[0]===t),dn=d=>d==='#9'?'b3':d.replace(/13$/,'6').replace(/11$/,'4').replace(/9$/,'2'),dsem=d=>sem(dn(d)),cName=(k,t)=>KEYS[k]+tInfo(t)[2];
+function cShape(k,t){let best=null;
+ for(const fam of ['E','A','C','G','D']){const F=FAM[fam],sh=F.sh[t];if(!sh)continue;const r0=(((k-OPEN[F.rs])%12)+12)%12;
+  for(const r of [r0,r0+12]){const fr=sh.map(o=>o===null?null:r+o);if(fr.some(f=>f!==null&&(f<0||f>17)))continue;
+   const mx=Math.max(...fr.filter(f=>f!==null));if(!best||mx<best.mx)best={fr,mx,fam};}}
+ return best;}
+function cNotes(k,t){const rl=L.indexOf(KEYS[k][0]);return tInfo(t)[3].map(d=>nm(rl,k,dsem(d),dn(d)));}
+function chordSvg(fr,k){
+ const pl=fr.filter(f=>f!==null&&f>0),mx=Math.max(0,...pl),mnz=pl.length?Math.min(...pl):1,base=mx<=5?1:mnz,X=i=>18+i*14,Y=r=>26+(r-.5)*17;let o='';
+ for(let i=0;i<6;i++)o+=`<line x1="${X(i)}" x2="${X(i)}" y1="26" y2="111" stroke="var(--fret)"/>`;
+ for(let r=0;r<=5;r++)o+=`<line x1="18" x2="88" y1="${26+r*17}" y2="${26+r*17}" stroke="var(--fret)" stroke-width="${r===0&&base===1?3.5:1}"/>`;
+ if(base>1)o+=`<text x="12" y="${Y(1)+4}" font-size="11" text-anchor="end" fill="var(--ink)">${base}</text>`;
+ const minF=Math.min(...fr.filter(f=>f!==null));
+ if(minF>0){const idx=fr.map((f,i)=>f===minF?i:-1).filter(i=>i>=0);if(idx.length>=2)o+=`<rect x="${X(idx[0])-6}" y="${Y(minF-base+1)-5.5}" width="${X(idx[idx.length-1])-X(idx[0])+12}" height="11" rx="5.5" fill="var(--dot)"/>`;}
+ fr.forEach((f,i)=>{if(f===null)o+=`<text x="${X(i)}" y="18" font-size="12" text-anchor="middle" fill="var(--ink)">×</text>`;
+  else if(f===0)o+=`<circle cx="${X(i)}" cy="14" r="3.6" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
+  else o+=`<circle cx="${X(i)}" cy="${Y(f-base+1)}" r="5.8" fill="${(OPEN[i]+f)%12===k?'var(--root)':'var(--dot)'}"/>`;});
+ return `<svg viewBox="0 0 100 118" role="img">${o}</svg>`;}
+function cNeck(k,t,fr){const degs=tInfo(t)[3],sm=degs.map(dsem),nt=cNotes(k,t),nk=15,FW=48,ML=44,RH=30,T=18,W=ML+nk*FW+16,H=T+5*RH+34,y=s=>T+(5-s)*RH,cx=f=>f===0?ML-20:ML+(f-.5)*FW;
+ let o=`<rect x="${ML}" y="${T}" width="${nk*FW}" height="${5*RH}" fill="var(--board)"/>`;
+ for(let f=0;f<=nk;f++)o+=`<line x1="${ML+f*FW}" x2="${ML+f*FW}" y1="${T}" y2="${T+5*RH}" stroke="var(--fret)" stroke-width="${f?1:2}"/>`;
+ for(let s=0;s<6;s++)o+=`<line x1="${ML}" x2="${ML+nk*FW}" y1="${y(s)}" y2="${y(s)}" stroke="var(--fret)"/><text x="14" y="${y(s)+4}" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">${SN[s]}</text>`;
+ for(let s=0;s<6;s++)for(let f=0;f<=nk;f++){const i=sm.indexOf(((OPEN[s]+f-k)%12+12)%12);if(i<0)continue;
+  o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="11.5" fill="${i===0?'var(--root)':'var(--dot)'}" stroke="#000"/><text x="${cx(f)}" y="${y(s)+3.5}" font-size="10" font-weight="600" text-anchor="middle" fill="${i===0?'#fff':'var(--dott)'}">${nt[i]}</text>`;}
+ fr.forEach((f,s)=>{if(f!==null&&f<=nk)o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="16" fill="none" stroke="#f5c518" stroke-width="3.5"/>`;});
+ [3,5,7,9,12,15].forEach(f=>o+=`<text x="${cx(f)}" y="${H-8}" font-size="13" text-anchor="middle" fill="var(--ink)">${f}</text>`);
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chord tones on the neck">${o}</svg>`;}
+function cPlay(fr){cAC=cAC||new (window.AudioContext||window.webkitAudioContext)();cAC.resume();const t0=cAC.currentTime+.02;
+ fr.forEach((f,s)=>{if(f===null)return;const fq=440*Math.pow(2,(OPEN[s]+f-69)/12),t=t0+s*.05,o=cAC.createOscillator(),g=cAC.createGain(),fl=cAC.createBiquadFilter();
+  o.type='triangle';o.frequency.value=fq;fl.type='lowpass';fl.frequency.value=2200;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.2,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+2.2);
+  o.connect(fl);fl.connect(g);g.connect(cAC.destination);o.start(t);o.stop(t+2.3);});}
+const cCell=(k,t)=>`<button class="ccell${k===cK&&t===cT?' cur':''}" data-k="${k}" data-t="${t}"><b>${cName(k,t)}</b>${chordSvg(cShape(k,t).fr,k)}</button>`;
+function cRender(){
+ $('cRoots').innerHTML=ROOTS.map(k=>`<button class="chip${k===cK?' on':''}" data-k="${k}">${KEYS[k]}</button>`).join('');
+ let g='',h='';CT.forEach(x=>{if(x[4]!==g){g=x[4];h+=`<span class="glab">${g}</span>`;}h+=`<button class="chip${x[0]===cT?' on':''}" data-t="${x[0]}">${x[1]}</button>`;});
+ $('cTypes').innerHTML=h;
+ $('cRoots').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cK=+b.dataset.k;cRender();});
+ $('cTypes').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cT=b.dataset.t;cRender();});
+ const v=$('cv').value,out=$('cOut');
+ if(v==='one'){const sh=cShape(cK,cT),nt=cNotes(cK,cT),x=tInfo(cT);
+  out.innerHTML=`<div class="cwrap"><div class="cbig">${chordSvg(sh.fr,cK)}</div><div class="cinfo"><div class="cname">${cName(cK,cT)}</div><div>${nt.map((n,i)=>`<span class="cp${i?'':' r'}">${n} <small>${x[3][i]}</small></span>`).join('')}</div><p class="cap" style="text-align:left;margin:12px 0">Frets, 6th to 1st string: <b>${sh.fr.map(f=>f===null?'x':f).join(' ')}</b></p><button id="cPlay" style="font-weight:600">▶ Play chord</button></div></div><p class="cap" style="margin:20px 0 6px">Chord tones across the neck (yellow ring = the voicing above)</p><div class="neck">${cNeck(cK,cT,sh.fr)}</div>`;
+  $('cPlay').onclick=()=>cPlay(sh.fr);return;}
+ let o='';
+ if(v==='key')o=`<div class="cgrid">${CT.map(x=>cCell(cK,x[0])).join('')}</div>`;
+ else if(v==='type')o=`<div class="cgrid">${ROOTS.map(k=>cCell(k,cT)).join('')}</div>`;
+ else o=ROOTS.map(k=>`<h3 class="chead">${KEYS[k]}</h3><div class="cgrid">${CT.map(x=>cCell(k,x[0])).join('')}</div>`).join('');
+ out.innerHTML=o;
+ out.querySelectorAll('.ccell').forEach(b=>b.onclick=()=>{cK=+b.dataset.k;cT=b.dataset.t;$('cv').value='one';cRender();});}
+$('cv').onchange=cRender;
+cRender();
+// Full neck tab
+$('fk').innerHTML=$('key').innerHTML;$('fs').innerHTML=$('scale').innerHTML;$('fo').innerHTML='<option value="">None</option>'+$('scale').innerHTML;
+$('fk').value=$('key').value;$('fs').value=$('scale').value;$('fo').value='';
+const fhide=new Set();
+function fullRender(){
+ const k=+$('fk').value,sc=SC[+$('fs').value],degs=sc[2].split(' '),semis=degs.map(sem),rl=L.indexOf(KEYS[k][0]);
+ const names=degs.map((d,i)=>nm(rl,k,semis[i],d)),map={};semis.forEach((s,i)=>map[s]=i);
+ const ov=$('fo').value,ovSet=new Set(ov===''?[]:SC[+ov][2].split(' ').map(sem));
+ const neck=+$('fn').value,lab=$('fl').value,FW=48,ML=46,RH=32,T=24,W=ML+neck*FW+18,H=T+5*RH+46,y=s=>T+(5-s)*RH,cx=f=>f===0?ML-20:ML+(f-.5)*FW;
+ const blue=BLUE[sc[1]],bd=blue?degs.filter(d=>d!==blue):degs,bs=bd.map(sem),bset=new Set(bs);
+ const useF=$('ffm').checked,per=bd.length<=5?2:3,nF=bd.length;
+ const hasP=p=>bset.has(((p-k)%12+12)%12),nxP=p=>{do p++;while(!hasP(p));return p;};
+ const byForm=[];
+ if(useF)for(let j=0;j<nF;j++){const a0=(((k+bs[j]-4)%12)+12)%12,st=new Set();
+  for(const oc of [-12,0,12]){let p=40+a0+oc;const fr=[];
+   for(let s=0;s<6;s++)for(let i=0;i<per;i++){const f=p-OPEN[s];if(f>=0&&f<=neck){st.add(s+':'+f);fr.push(f);}p=nxP(p);}
+   if(blue&&fr.length){const lo=Math.min(...fr),hi=Math.max(...fr),bsm=sem(blue);for(let s=0;s<6;s++)for(let f=lo;f<=hi;f++)if(((OPEN[s]+f-k)%12+12)%12===bsm)st.add(s+':'+f);}}
+  byForm.push(st);}
+ const fcol=j=>`hsl(${Math.round(360*j/nF)} 70% 48%)`,vis=j=>!fhide.has(j);
+ const dotSvg=(x,yy,root,txt,key,isB)=>{
+  if(!useF)return `<circle cx="${x}" cy="${yy}" r="12.5" fill="${root?'var(--root)':isB?'#1e88e5':'var(--dot)'}" stroke="#000"/>`+(txt?`<text x="${x}" y="${yy+4}" font-size="11" font-weight="600" text-anchor="middle" fill="${(root||isB)?'#fff':'var(--dott)'}">${txt}</text>`:'');
+  const fs=[];byForm.forEach((st,j)=>{if(st.has(key)&&vis(j))fs.push(j)});
+  if(!fs.length)return `<circle cx="${x}" cy="${yy}" r="7" fill="none" stroke="var(--rest)" stroke-width="1.5"/>`;
+  let g='';const m=fs.length;
+  if(m===1)g=`<circle cx="${x}" cy="${yy}" r="12.5" fill="${fcol(fs[0])}"/>`;
+  else fs.forEach((j,t)=>{const a0=2*Math.PI*t/m-Math.PI/2,a1=2*Math.PI*(t+1)/m-Math.PI/2;
+   g+=`<path d="M${x} ${yy}L${x+12.5*Math.cos(a0)} ${yy+12.5*Math.sin(a0)}A12.5 12.5 0 0 1 ${x+12.5*Math.cos(a1)} ${yy+12.5*Math.sin(a1)}Z" fill="${fcol(j)}"/>`;});
+  g+=`<circle cx="${x}" cy="${yy}" r="12.5" fill="none" stroke="${root?'var(--ink)':'#000'}" stroke-width="${root?3.5:1}"/>`;
+  if(isB)g+=`<circle cx="${x}" cy="${yy}" r="16.5" fill="none" stroke="#1e88e5" stroke-width="3"/>`;
+  if(txt)g+=`<text x="${x}" y="${yy+4}" font-size="11" font-weight="700" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke">${txt}</text>`;
+  return g;};
+ $('fchips').innerHTML=useF?Array.from({length:nF},(_,j)=>`<button class="fchip${vis(j)?'':' off'}" data-j="${j}" style="background:${fcol(j)}">Form ${j+1}</button>`).join(''):'';
+ $('fchips').querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;fhide.has(j)?fhide.delete(j):fhide.add(j);fullRender();});
+ $('fl1').classList.toggle('hide',useF);$('fl2').classList.toggle('hide',useF);$('fshared').classList.toggle('hide',!useF);
+ let o=`<rect x="${ML}" y="${T}" width="${neck*FW}" height="${5*RH}" fill="var(--board)"/>`;
+ [3,5,7,9,15,17,19,21].forEach(f=>{if(f<=neck)o+=`<circle cx="${cx(f)}" cy="${T+2.5*RH}" r="6" fill="var(--inlay)"/>`});
+ [12,24].forEach(f=>{if(f<=neck)o+=`<circle cx="${cx(f)}" cy="${T+1.5*RH}" r="6" fill="var(--inlay)"/><circle cx="${cx(f)}" cy="${T+3.5*RH}" r="6" fill="var(--inlay)"/>`});
+ for(let f=0;f<=neck;f++)o+=`<line x1="${ML+f*FW}" x2="${ML+f*FW}" y1="${T}" y2="${T+5*RH}" stroke="var(--fret)" stroke-width="${f?1:2}"/>`;
+ for(let s=0;s<6;s++)o+=`<line x1="${ML}" x2="${ML+neck*FW}" y1="${y(s)}" y2="${y(s)}" stroke="var(--fret)" stroke-width="${1+(5-s)*.3}"/><text x="14" y="${y(s)+4}" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">${SN[s]}</text>`;
+ [3,5,7,9,12,15,17,19,21,24].forEach(f=>{if(f<=neck)o+=`<text x="${cx(f)}" y="${H-12}" font-size="15" text-anchor="middle" fill="var(--ink)">${f}</text>`});
+ for(let s=0;s<6;s++)for(let f=0;f<=neck;f++){
+  const off=(((OPEN[s]+f-k)%12)+12)%12,i=map[off],inOv=ovSet.has(off);
+  if(i!==undefined){const root=i===0,txt=lab==='note'?names[i]:lab==='d'?degs[i]:'';
+   o+=dotSvg(cx(f),y(s),root,txt,s+':'+f,blue&&degs[i]===blue);}
+  else if(inOv)o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="5" fill="var(--stack)"/>`;
+  if(inOv)o+=`<circle cx="${cx(f)}" cy="${y(s)}" r="17" fill="none" stroke="var(--stack)" stroke-width="3"/>`;
+ }
+ $('fwrap').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${KEYS[k]} ${sc[1]} on the whole neck">${o}</svg>`;
+ $('ftitle').textContent=KEYS[k]+' '+sc[1]+(ov?' + '+KEYS[k]+' '+SC[+ov][1]:'');
+ $('fovl').classList.toggle('hide',!ov);
+ $('fblue').classList.toggle('hide',!blue);
+}
+['fk','fs','fo','fl','fn','ffm'].forEach(id=>$(id).onchange=()=>{if(id==='fs'||id==='fk')fhide.clear();fullRender();});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(t=>{const on=t===b;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+ ['forms','full','drill','play','chords'].forEach(n=>$('tab-'+n).classList.toggle('hide',n!==b.dataset.tab));
+ if(b.dataset.tab==='full')fullRender();if(b.dataset.tab!=='play')gStop();if(b.dataset.tab==='play')gRender();if(b.dataset.tab==='chords')cRender();});
+$('neck').addEventListener('change',()=>{if(curPc!==null&&$('chk').innerHTML)showNote(curPc)});
+gen();
+render();
+</script>
+</body>
+</html>
