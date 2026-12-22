@@ -1,4 +1,2 @@
 service-account.json
-__pycache__/
-*.pyc
-.venv/
+games.json

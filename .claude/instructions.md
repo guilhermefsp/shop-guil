@@ -1,15 +1,12 @@
 # shop-guil — Claude Instructions
 
-**Project path:** `D:\The Brain\projects\shop-guil`
+**Project path:** `/home/wolff/The Brain/projects/shop-guil`
 
-## Shell conventions
-
-- Scripts use `Path(__file__).parent` for output paths — run from The Brain root with a relative path, no `cd` needed.
-- Playwright uses system Edge (`channel="msedge"`) — no browser download required.
-- Firebase credentials are in `service-account.json` (gitignored).
+Static GameHuntr game list (GitHub Pages). Not auto-updated.
 
 ## Common commands
 
-| Task | Command (from D:\The Brain) |
+| Task | Command |
 |------|---------|
-| Run scraper | `uv run python projects/shop-guil/scrape.py` | 
+| Refresh data.js | `uv run --directory "/home/wolff/The Brain/projects/boardgame-tracker" python -m scripts.export_site "/home/wolff/The Brain/projects/shop-guil"` |
+| Deploy | commit + push main (Pages workflow) |

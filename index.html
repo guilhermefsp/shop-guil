@@ -3,707 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Recomendações — Guilherme</title>
-<meta name="description" content="Produtos que uso e recomendo, com links de afiliado Amazon.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><rect x='2' y='2' width='56' height='56' rx='12' fill='%230fb6d6'/><circle cx='18' cy='18' r='5' fill='white' opacity='.9'/><circle cx='42' cy='18' r='5' fill='white' opacity='.9'/><circle cx='30' cy='30' r='5' fill='white' opacity='.9'/><circle cx='18' cy='42' r='5' fill='white' opacity='.9'/><circle cx='42' cy='42' r='5' fill='white' opacity='.9'/></svg>">
+<title>GameHuntr — Jogos de tabuleiro pelo menor preço</title>
+<meta name="description" content="Os jogos de tabuleiro mais bem avaliados da Ludopedia com o menor preço nas lojas brasileiras. Consulte qualquer jogo no bot GameHuntr do Telegram.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><rect x='6' y='6' width='48' height='48' rx='10' fill='%230fb6d6'/><circle cx='22' cy='22' r='5' fill='%23100e18'/><circle cx='38' cy='38' r='5' fill='%23100e18'/><circle cx='38' cy='22' r='5' fill='%23100e18'/><circle cx='22' cy='38' r='5' fill='%23100e18'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-/* Obsidianite palette — https://github.com/bennyxguo/Obsidian-Obsidianite */
 :root {
-  --bg:          #100e18;
-  --bg-alt:      #0d0b12;
-  --surface:     #191621;
-  --surface2:    #131118;
-  --card:        #191621;
-  --card-hover:  #1e1b29;
-  --border:      rgba(14, 210, 247, 0.07);
-  --border2:     rgba(14, 210, 247, 0.18);
-  --accent:      #0fb6d6;
-  --accent-glow: rgba(14, 210, 247, 0.15);
-  --accent-tag:  rgba(14, 210, 247, 0.12);
-  --pink:        #f4569d;
-  --text:        #bebebe;
-  --text-h:      #cbdbe5;
-  --text-muted:  #5e5c70;
-  --text-dim:    #302e3e;
-  --price:       #45aaff;
+  --bg: #100e18; --bg-alt: #0d0b12; --card: #191621; --card-hover: #1e1b29;
+  --border: rgba(14,210,247,.08); --border2: rgba(14,210,247,.22);
+  --accent: #0fb6d6; --accent-tag: rgba(14,210,247,.12); --pink: #f4569d;
+  --text: #bebebe; --text-h: #e2ecf2; --muted: #75738a; --price: #45aaff;
+  --tg: #2aabee;
 }
+body { font-family: 'Rubik', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+a { color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
 
-body {
-  font-family: 'Rubik', -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-}
+header { background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: .9rem 0; }
+header .wrap { display: flex; align-items: center; gap: .7rem; }
+header h1 { font-size: 1.1rem; color: var(--accent); }
+header span { font-size: .8rem; color: var(--muted); }
 
-/* ── Header ── */
-header {
-  background: var(--bg-alt);
-  border-bottom: 1px solid var(--border);
-  padding: 0.9rem 1.5rem;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
+/* bot promo */
+.bot { margin: 1.5rem auto 1rem; background: linear-gradient(135deg, #16222e, #191621 60%); border: 1px solid var(--border2);
+  border-radius: 14px; padding: 1.4rem 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 1.2rem; align-items: center; }
+.bot h2 { color: var(--text-h); font-size: 1.25rem; margin-bottom: .35rem; }
+.bot p { font-size: .92rem; }
+.bot ul { list-style: none; margin-top: .6rem; font-size: .85rem; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; color: var(--muted); }
+.bot li::before { content: "✓ "; color: var(--accent); }
+.bot code { background: #0d0b12; border: 1px solid var(--border2); border-radius: 6px; padding: .1rem .45rem; color: var(--accent); }
+.tg-btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--tg); color: #fff; text-decoration: none;
+  font-weight: 700; padding: .8rem 1.3rem; border-radius: 10px; white-space: nowrap; }
+.tg-btn:hover { filter: brightness(1.1); }
+@media (max-width: 680px) { .bot { grid-template-columns: 1fr; } }
 
-.header-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
+/* filters */
+.filters { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: .8rem 0; border-bottom: 1px solid var(--border); }
+.frow { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; margin-bottom: .45rem; }
+.frow:last-child { margin-bottom: 0; }
+.frow b { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); min-width: 72px; }
+.chip { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 99px; padding: .25rem .7rem;
+  font: inherit; font-size: .8rem; cursor: pointer; }
+.chip:hover { border-color: var(--border2); }
+.chip.on { background: var(--accent); color: #0d0b12; border-color: var(--accent); font-weight: 500; }
+.chip small { opacity: .6; }
+.more { background: none; border: none; color: var(--accent); font: inherit; font-size: .8rem; cursor: pointer; }
+#q { background: var(--card); border: 1px solid var(--border2); color: var(--text-h); border-radius: 8px; padding: .45rem .75rem;
+  font: inherit; font-size: .9rem; width: 260px; max-width: 100%; }
+#count { font-size: .8rem; color: var(--muted); margin-left: auto; }
 
-.logo-icon {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-}
+/* grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; padding: 1.2rem 0 2rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card:hover { background: var(--card-hover); border-color: var(--border2); }
+.img { position: relative; aspect-ratio: 1; background: #fff; display: flex; align-items: center; justify-content: center; }
+.img img { width: 100%; height: 100%; object-fit: contain; }
+.rank { position: absolute; top: .5rem; left: .5rem; background: rgba(13,11,18,.85); color: var(--accent); font-size: .75rem;
+  font-weight: 700; padding: .15rem .5rem; border-radius: 6px; }
+.body { padding: .8rem .9rem 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.title { color: var(--text-h); font-weight: 500; font-size: .95rem; text-decoration: none; }
+.title:hover { color: var(--accent); }
+.pub { font-size: .78rem; color: var(--muted); }
+.meta { font-size: .78rem; display: flex; gap: .7rem; flex-wrap: wrap; }
+.tags { display: flex; gap: .25rem; flex-wrap: wrap; }
+.tag { background: var(--accent-tag); color: var(--accent); font-size: .7rem; padding: .1rem .45rem; border-radius: 4px; }
+.price { margin-top: auto; padding-top: .4rem; }
+.price strong { font-size: 1.25rem; color: var(--price); }
+.price span { display: block; font-size: .75rem; color: var(--muted); }
+.btns { display: flex; gap: .4rem; margin-top: .4rem; }
+.btn { flex: 1; text-align: center; text-decoration: none; font-size: .8rem; font-weight: 500; padding: .5rem; border-radius: 8px;
+  background: var(--accent); color: #0d0b12; }
+.btn.alt { background: none; border: 1px solid var(--border2); color: var(--text-h); }
+.btn:hover { filter: brightness(1.1); }
+.empty { padding: 3rem 0; text-align: center; color: var(--muted); grid-column: 1 / -1; }
 
-.logo-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.05rem;
-}
-
-.logo-text h1 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-}
-
-.logo-text p {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  font-weight: 400;
-}
-
-/* ── Filter + Sort bar ── */
-.filter-wrap {
-  background: var(--surface2);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 53px;
-  z-index: 90;
-}
-
-.filter-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0.55rem 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.filter-bar {
-  display: flex;
-  gap: 0.35rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  flex: 1;
-}
-
-.filter-bar::-webkit-scrollbar { display: none; }
-
-.filter-btn {
-  font-family: 'Rubik', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 500;
-  padding: 0.27rem 0.8rem;
-  border-radius: 3px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.12s, border-color 0.12s, background 0.12s;
-  flex-shrink: 0;
-}
-
-.filter-btn:hover {
-  border-color: rgba(14, 210, 247, 0.3);
-  color: var(--text);
-}
-
-.filter-btn.active {
-  background: var(--accent-tag);
-  border-color: rgba(14, 210, 247, 0.4);
-  color: var(--accent);
-}
-
-/* ── Sort select ── */
-.sort-wrap {
-  flex-shrink: 0;
-  border-left: 1px solid var(--border);
-  padding-left: 0.75rem;
-}
-
-.sort-select {
-  appearance: none;
-  -webkit-appearance: none;
-  background-color: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0L5 6L10 0' fill='none' stroke='%235e5c70' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.45rem center;
-  background-size: 8px;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  color: var(--text-muted);
-  font-family: 'Rubik', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 500;
-  padding: 0.27rem 1.6rem 0.27rem 0.55rem;
-  cursor: pointer;
-  outline: none;
-  transition: border-color 0.12s, color 0.12s;
-}
-
-.sort-select:hover,
-.sort-select:focus {
-  border-color: rgba(14, 210, 247, 0.3);
-  color: var(--text);
-}
-
-.sort-select option {
-  background: #191621;
-  color: #bebebe;
-}
-
-/* ── Main content ── */
-.content {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 1.75rem 1.5rem 4rem;
-}
-
-/* ── Category section ── */
-.category-section { margin-bottom: 2.75rem; }
-
-.category-header { margin-bottom: 0.9rem; }
-
-.category-name {
-  font-size: 0.67rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding-left: 0.6rem;
-  border-left: 2px solid var(--accent);
-  display: inline-block;
-  line-height: 1.2;
-}
-
-/* ── Product grid ── */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.65rem;
-}
-
-@media (min-width: 480px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (min-width: 768px) {
-  .grid { grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
-}
-
-@media (min-width: 1200px) {
-  .grid { grid-template-columns: repeat(5, 1fr); }
-}
-
-/* ── Card wrapper (for tooltip positioning) ── */
-.card-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ── Product card ── */
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  overflow: hidden;
-  transition: background 0.15s, border-color 0.15s;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.card:hover {
-  background: var(--card-hover);
-  border-color: var(--border2);
-}
-
-.card a {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  text-decoration: none;
-  color: inherit;
-}
-
-.card-img {
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: var(--surface2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 0.5rem;
-  transition: opacity 0.2s;
-}
-
-.card:hover .card-img img { opacity: 0.85; }
-
-.card-body {
-  padding: 0.65rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 0.4rem;
-}
-
-.card-title {
-  font-size: 0.76rem;
-  font-weight: 400;
-  color: var(--text);
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  flex: 1;
-}
-
-.card:hover .card-title { color: var(--text-h); }
-
-/* ── Category tag on card ── */
-.category-tag {
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
-  border-radius: 3px;
-  display: inline-block;
-  line-height: 1.4;
-  align-self: flex-start;
-}
-
-.card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 0.45rem;
-  border-top: 1px solid var(--border);
-}
-
-.price {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--price);
-  white-space: nowrap;
-}
-
-.price-empty {
-  font-size: 0.7rem;
-  color: var(--text-dim);
-}
-
-.buy-btn {
-  font-size: 0.65rem;
-  font-weight: 500;
-  padding: 0.25rem 0.6rem;
-  border-radius: 3px;
-  background: var(--accent-tag);
-  color: var(--accent);
-  border: 1px solid rgba(14, 210, 247, 0.25);
-  white-space: nowrap;
-  transition: background 0.12s, border-color 0.12s;
-  flex-shrink: 0;
-}
-
-.card:hover .buy-btn {
-  background: rgba(14, 210, 247, 0.2);
-  border-color: rgba(14, 210, 247, 0.4);
-}
-
-/* ── Price history tooltip ── */
-.price-tooltip {
-  position: absolute;
-  bottom: calc(100% + 7px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--bg-alt);
-  border: 1px solid var(--border2);
-  border-radius: 5px;
-  padding: 0.55rem 0.75rem;
-  font-size: 0.68rem;
-  color: var(--text);
-  white-space: nowrap;
-  z-index: 300;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-  min-width: 170px;
-}
-
-.card-wrap:hover .price-tooltip { opacity: 1; }
-
-.tip-row {
-  display: flex;
-  gap: 0.35rem;
-  align-items: baseline;
-  line-height: 1.7;
-}
-
-.tip-label { color: var(--text-muted); }
-.tip-val   { color: var(--price); font-weight: 600; }
-.tip-dim   { color: var(--text-muted); font-size: 0.63rem; }
-
-/* ── Empty state ── */
-.empty {
-  text-align: center;
-  padding: 4rem 1rem;
-  color: var(--text-muted);
-}
-
-.empty p { font-size: 0.82rem; }
-
-/* ── Footer ── */
-footer {
-  text-align: center;
-  padding: 1.5rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  opacity: 0.5;
-}
+footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2.5rem; font-size: .8rem; color: var(--muted); }
+footer p + p { margin-top: .4rem; }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <svg class="logo-icon" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="56" height="56" rx="12" fill="#0fb6d6" fill-opacity=".15"/>
-      <rect x="2" y="2" width="56" height="56" rx="12" fill="none" stroke="#0fb6d6" stroke-width="2" stroke-opacity=".6"/>
-      <circle cx="18" cy="18" r="5" fill="#0fb6d6" opacity=".8"/>
-      <circle cx="42" cy="18" r="5" fill="#0fb6d6" opacity=".8"/>
-      <circle cx="30" cy="30" r="5" fill="#0fb6d6" opacity=".8"/>
-      <circle cx="18" cy="42" r="5" fill="#0fb6d6" opacity=".8"/>
-      <circle cx="42" cy="42" r="5" fill="#0fb6d6" opacity=".8"/>
-    </svg>
-    <div class="logo-text">
-      <h1>Recomendações</h1>
-      <p>por Guilherme &nbsp;·&nbsp; links de afiliado Amazon</p>
+<header><div class="wrap">
+  <svg width="28" height="28" viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="10" fill="#0fb6d6"/><circle cx="22" cy="22" r="5" fill="#100e18"/><circle cx="38" cy="38" r="5" fill="#100e18"/><circle cx="38" cy="22" r="5" fill="#100e18"/><circle cx="22" cy="38" r="5" fill="#100e18"/></svg>
+  <div><h1>GameHuntr</h1><span>Jogos de tabuleiro pelo menor preço no Brasil</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="bot">
+    <div>
+      <h2>Procurando outro jogo? Pergunte ao bot.</h2>
+      <p>No Telegram, mande <code>/preco Wingspan</code> (ou cole um link da Ludopedia) e receba na hora o preço de qualquer jogo.</p>
+      <ul>
+        <li>Amazon, nacional e importado</li>
+        <li>Lojas especializadas</li>
+        <li>Mercado da Ludopedia, novo e usado</li>
+        <li>Menor preço já registrado</li>
+        <li>Nota e peso do BGG</li>
+      </ul>
     </div>
-  </div>
-</header>
+    <a class="tg-btn" href="https://t.me/gamehuntrbot" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M9.8 15.6l-.4 5.4c.6 0 .8-.2 1.1-.5l2.7-2.6 5.6 4.1c1 .6 1.8.3 2-1l3.7-17.2c.3-1.5-.6-2.1-1.6-1.7L1.3 10.2c-1.5.6-1.4 1.4-.3 1.7l5.6 1.7L19.5 5.5c.6-.4 1.2-.2.7.2z"/></svg>
+      Abrir @gamehuntrbot
+    </a>
+  </section>
 
-<div class="filter-wrap">
-  <div class="filter-inner">
-    <nav class="filter-bar" id="filter-bar" aria-label="Filtrar por categoria">
-      <!-- populated by JS -->
-    </nav>
-    <div class="sort-wrap">
-      <select class="sort-select" id="sort-select" aria-label="Ordenar por">
-        <option value="date-new">Adicionado ↓</option>
-        <option value="az">Nome A→Z</option>
-        <option value="za">Nome Z→A</option>
-        <option value="price-asc">Preço ↑</option>
-        <option value="price-desc">Preço ↓</option>
-      </select>
-    </div>
-  </div>
-</div>
+  <section class="filters">
+    <div class="frow"><input id="q" type="search" placeholder="Buscar jogo…"><span id="count"></span></div>
+    <div class="frow" id="f-cat"><b>Categorias</b></div>
+    <div class="frow" id="f-pub"><b>Editoras</b></div>
+  </section>
 
-<main class="content" id="main"></main>
+  <section class="grid" id="grid"></section>
+</main>
 
-<footer>
-  <p>Links de afiliado Amazon.com.br. Ao comprar através deles, você apoia o criador sem custo adicional.<br>
-  Preços e disponibilidade atualizados diariamente.</p>
-</footer>
+<footer><div class="wrap">
+  <p>Os 100 jogos mais bem avaliados do <a href="https://ludopedia.com.br/ranking" target="_blank" rel="noopener">ranking da Ludopedia</a> que estavam em estoque, com o menor preço encontrado pelo GameHuntr em <span id="upd"></span>. Os preços mudam; confira na loja antes de comprar e use o bot para o preço atual.</p>
+  <p>Alguns links são de afiliado: comprando por eles você ajuda a manter o GameHuntr, sem pagar nada a mais.</p>
+</div></footer>
 
 <script src="data.js"></script>
 <script>
 (function () {
-  var FIREBASE_URL   = 'https://guil-default-rtdb-default-rtdb.firebaseio.com';
-  var PLACEHOLDER    = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23131118'/%3E%3Ctext x='40' y='46' text-anchor='middle' font-size='24' fill='%23302e3e'%3E%3F%3C/text%3E%3C/svg%3E";
-  var currentSort    = 'date-new';
-  var selectedCats   = new Set();
-  var priceData      = {};
+  var D = window.GAMES || { games: [] }, G = D.games;
+  var state = { q: '', cat: null, pub: null };
+  var brl = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var norm = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); };
 
-  var CAT_COLORS = {
-    'Jogos e Acessórios': { color: '#bd93f9', bg: 'rgba(189,147,249,0.12)' },
-    'Tecnologia':         { color: '#45aaff', bg: 'rgba(69,170,255,0.12)'  },
-    'Casa':               { color: '#17b978', bg: 'rgba(23,185,120,0.12)'  },
-    'Olívia':             { color: '#f4569d', bg: 'rgba(244,86,157,0.12)'  },
-    'Outros':             { color: '#5e5c70', bg: 'rgba(94,92,112,0.12)'   },
-  };
+  var u = D.updated ? D.updated.split('-').reverse().join('/') : '';
+  document.getElementById('upd').textContent = u;
 
-  function escapeHtml(s) {
-    return String(s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  function counts(key) {
+    var c = {};
+    G.forEach(function (g) { g[key].forEach(function (v) { c[v] = (c[v] || 0) + 1; }); });
+    return Object.keys(c).sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b); }).map(function (k) { return [k, c[k]]; });
   }
 
-  function parsePrice(str) {
-    if (!str) return null;
-    var n = parseFloat(str.replace(/[^\d,]/g, '').replace(',', '.'));
-    return isNaN(n) ? null : n;
-  }
-
-  function fmtPrice(val) {
-    return 'R$ ' + val.toFixed(2).replace('.', ',');
-  }
-
-  function sortItems(items) {
-    var sorted = items.slice();
-    switch (currentSort) {
-      case 'date-new':
-        sorted.sort(function (a, b) {
-          var da = a.date_added || '0000-00-00';
-          var db = b.date_added || '0000-00-00';
-          return db.localeCompare(da);
-        });
-        break;
-      case 'az':
-        sorted.sort(function (a, b) {
-          return (a.title || '').localeCompare(b.title || '', 'pt-BR');
-        });
-        break;
-      case 'za':
-        sorted.sort(function (a, b) {
-          return (b.title || '').localeCompare(a.title || '', 'pt-BR');
-        });
-        break;
-      case 'price-asc':
-        sorted.sort(function (a, b) {
-          var pa = parsePrice(a.price), pb = parsePrice(b.price);
-          if (pa === null && pb === null) return 0;
-          if (pa === null) return 1;
-          if (pb === null) return -1;
-          return pa - pb;
-        });
-        break;
-      case 'price-desc':
-        sorted.sort(function (a, b) {
-          var pa = parsePrice(a.price), pb = parsePrice(b.price);
-          if (pa === null && pb === null) return 0;
-          if (pa === null) return 1;
-          if (pb === null) return -1;
-          return pb - pa;
-        });
-        break;
-    }
-    return sorted;
-  }
-
-  function getSortedCategories() {
-    var seen = {}, cats = [];
-    for (var i = 0; i < ITEMS.length; i++) {
-      var cat = ITEMS[i].category || 'Outros';
-      if (!seen[cat]) { seen[cat] = true; cats.push(cat); }
-    }
-    var regular = cats.filter(function (c) { return c !== 'Outros'; });
-    var outros   = cats.filter(function (c) { return c === 'Outros'; });
-    regular.sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
-    return regular.concat(outros);
-  }
-
-  function renderCategoryTag(cat) {
-    var c = CAT_COLORS[cat] || CAT_COLORS['Outros'];
-    return (
-      '<span class="category-tag" style="color:' + c.color + ';background:' + c.bg + '">' +
-        escapeHtml(cat) +
-      '</span>'
-    );
-  }
-
-  function renderTooltip(item) {
-    var asin = item.asin || '';
-    var data = priceData[asin];
-
-    var daysHtml = '';
-    var firstSeen = (data && data.first_seen) || item.date_added;
-    if (firstSeen) {
-      var days = Math.floor((Date.now() - new Date(firstSeen).getTime()) / 86400000);
-      var daysLabel = days <= 0
-        ? 'recém adicionado'
-        : days === 1
-          ? '1 dia no wishlist'
-          : days + ' dias no wishlist';
-      daysHtml = '<div class="tip-row"><span class="tip-label">📅</span><span>' + daysLabel + '</span></div>';
-    }
-
-    var priceHtml = '';
-    var prices = (data && data.prices) ? data.prices : [];
-    if (prices.length > 0) {
-      var vals = prices
-        .map(function (e) { return e.p; })
-        .filter(function (p) { return typeof p === 'number' && !isNaN(p); });
-      if (vals.length > 0) {
-        var avg = vals.reduce(function (s, v) { return s + v; }, 0) / vals.length;
-        var max = Math.max.apply(null, vals);
-        var min = Math.min.apply(null, vals);
-        priceHtml =
-          '<div class="tip-row"><span class="tip-label">~ </span><span class="tip-val">' + fmtPrice(avg) + '</span><span class="tip-dim"> média</span></div>' +
-          '<div class="tip-row"><span class="tip-label">↑ </span><span class="tip-val">' + fmtPrice(max) + '</span><span class="tip-dim"> &nbsp;·&nbsp; </span><span class="tip-label">↓ </span><span class="tip-val">' + fmtPrice(min) + '</span></div>';
+  function chips(rowId, key, stateKey, shown) {
+    var row = document.getElementById(rowId), list = counts(key), open = false;
+    function draw() {
+      row.querySelectorAll('.chip,.more').forEach(function (e) { e.remove(); });
+      var items = [['Todas', G.length, null]].concat(list.map(function (x) { return [x[0], x[1], x[0]]; }));
+      var vis = open ? items : items.slice(0, shown + 1);
+      if (!open && state[stateKey] && vis.every(function (x) { return x[2] !== state[stateKey]; }))
+        vis.push(items.find(function (x) { return x[2] === state[stateKey]; }));
+      vis.forEach(function (x) {
+        var b = document.createElement('button');
+        b.className = 'chip' + (state[stateKey] === x[2] ? ' on' : '');
+        b.innerHTML = esc(x[0]) + ' <small>' + x[1] + '</small>';
+        b.onclick = function () { state[stateKey] = x[2]; draw(); render(); };
+        row.appendChild(b);
+      });
+      if (items.length > shown + 1) {
+        var m = document.createElement('button');
+        m.className = 'more';
+        m.textContent = open ? 'ver menos' : 'ver todas (' + list.length + ')';
+        m.onclick = function () { open = !open; draw(); };
+        row.appendChild(m);
       }
-    } else if (item.price) {
-      priceHtml = '<div class="tip-row"><span class="tip-dim">sem histórico ainda</span></div>';
     }
-
-    if (!daysHtml && !priceHtml) return '';
-    return '<div class="price-tooltip">' + daysHtml + priceHtml + '</div>';
+    draw();
   }
 
-  function renderCard(item) {
-    var title  = escapeHtml(item.title || 'Sem título');
-    var img    = escapeHtml(item.image || '');
-    var url    = escapeHtml(item.affiliate_url || '#');
-    var cat    = item.category || 'Outros';
-    var price  = item.price
-      ? '<span class="price">' + escapeHtml(item.price) + '</span>'
-      : '<span class="price-empty">Consulte</span>';
-    var catTag  = renderCategoryTag(cat);
-    var tooltip = renderTooltip(item);
-    return (
-      '<div class="card-wrap">' +
-        tooltip +
-        '<div class="card">' +
-          '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' +
-            '<div class="card-img">' +
-              '<img src="' + img + '" alt="' + title + '" loading="lazy"' +
-              ' onerror="this.onerror=null;this.src=\'' + PLACEHOLDER + '\'">' +
-            '</div>' +
-            '<div class="card-body">' +
-              '<p class="card-title">' + title + '</p>' +
-              catTag +
-              '<div class="card-footer">' +
-                price +
-                '<span class="buy-btn">Comprar</span>' +
-              '</div>' +
-            '</div>' +
-          '</a>' +
-        '</div>' +
-      '</div>'
-    );
+  function card(g) {
+    var p = g.players || [], players = p[0] ? (p[0] === p[1] || !p[1] ? p[0] : p[0] + '–' + p[1]) + ' jog.' : '';
+    var meta = [players, g.minutes ? g.minutes + ' min' : '', g.rating ? '★ ' + g.rating.toFixed(1) : '', g.weight ? 'peso ' + g.weight.toFixed(1) : '']
+      .filter(Boolean).map(function (m) { return '<span>' + m + '</span>'; }).join('');
+    var amz = g.amazon && g.best.store.indexOf('Amazon') !== 0
+      ? '<a class="btn alt" href="' + esc(g.amazon.url) + '" target="_blank" rel="noopener sponsored">Amazon ' + brl(g.amazon.price) + '</a>' : '';
+    return '<article class="card">' +
+      '<div class="img"><span class="rank">#' + g.rank + '</span><img loading="lazy" src="' + esc(g.thumb) + '" alt="' + esc(g.title) + '"></div>' +
+      '<div class="body">' +
+        '<a class="title" href="' + esc(g.ludopedia) + '" target="_blank" rel="noopener">' + esc(g.title) + '</a>' +
+        (g.publishers.length ? '<div class="pub">' + esc(g.publishers.join(' · ')) + '</div>' : '') +
+        '<div class="meta">' + meta + '</div>' +
+        '<div class="tags">' + g.categories.slice(0, 3).map(function (c) { return '<span class="tag">' + esc(c) + '</span>'; }).join('') + '</div>' +
+        '<div class="price"><strong>' + brl(g.best.price) + '</strong><span>em ' + esc(g.best.store) + (g.stores > 1 ? ' · ' + g.stores + ' lojas' : '') + '</span></div>' +
+        '<div class="btns"><a class="btn" href="' + esc(g.best.url) + '" target="_blank" rel="noopener sponsored">Ver oferta</a>' + amz + '</div>' +
+      '</div></article>';
   }
 
-  function renderSection(cat, items) {
-    if (!items.length) return '';
-    return (
-      '<section class="category-section">' +
-        '<div class="category-header">' +
-          '<span class="category-name">' + escapeHtml(cat) + '</span>' +
-        '</div>' +
-        '<div class="grid">' + items.map(renderCard).join('') + '</div>' +
-      '</section>'
-    );
-  }
-
-  function renderAll() {
-    var main = document.getElementById('main');
-    if (!ITEMS || !ITEMS.length) {
-      main.innerHTML = '<div class="empty"><p>Nenhum produto encontrado.</p></div>';
-      return;
-    }
-
-    if (selectedCats.size === 0) {
-      // Flat grid — no section headers
-      main.innerHTML = '<div class="grid">' + sortItems(ITEMS).map(renderCard).join('') + '</div>';
-    } else {
-      // Sections per selected category
-      var cats = getSortedCategories().filter(function (c) { return selectedCats.has(c); });
-      var html = cats.map(function (cat) {
-        var catItems = ITEMS.filter(function (i) { return (i.category || 'Outros') === cat; });
-        return renderSection(cat, sortItems(catItems));
-      }).join('');
-      main.innerHTML = html || '<div class="empty"><p>Nenhum produto nesta categoria.</p></div>';
-    }
-  }
-
-  function toggleCategory(cat) {
-    if (cat === 'all') {
-      selectedCats.clear();
-    } else {
-      if (selectedCats.has(cat)) selectedCats.delete(cat);
-      else selectedCats.add(cat);
-    }
-    document.querySelectorAll('.filter-btn').forEach(function (btn) {
-      if (btn.dataset.cat === 'all') btn.classList.toggle('active', selectedCats.size === 0);
-      else btn.classList.toggle('active', selectedCats.has(btn.dataset.cat));
+  function render() {
+    var q = norm(state.q.trim());
+    var list = G.filter(function (g) {
+      return (!q || norm(g.title).indexOf(q) >= 0) &&
+        (!state.cat || g.categories.indexOf(state.cat) >= 0) &&
+        (!state.pub || g.publishers.indexOf(state.pub) >= 0);
     });
-    renderAll();
+    document.getElementById('grid').innerHTML = list.length ? list.map(card).join('')
+      : '<div class="empty">Nenhum jogo aqui. Procure no <a href="https://t.me/gamehuntrbot">bot do Telegram</a>.</div>';
+    document.getElementById('count').textContent = list.length + ' jogos';
   }
 
-  function loadPriceData() {
-    if (!FIREBASE_URL) return;
-    fetch(FIREBASE_URL + '/items.json')
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        if (data) {
-          priceData = data;
-          renderAll();
-        }
-      })
-      .catch(function () {});
-  }
-
-  function init() {
-    if (typeof ITEMS === 'undefined') {
-      document.getElementById('main').innerHTML =
-        '<div class="empty"><p>Execute scrape.py para gerar os dados.</p></div>';
-      return;
-    }
-
-    var bar     = document.getElementById('filter-bar');
-    var sortSel = document.getElementById('sort-select');
-    var cats    = getSortedCategories();
-
-    var html = '<button class="filter-btn active" data-cat="all">Todos</button>';
-    cats.forEach(function (cat) {
-      html += '<button class="filter-btn" data-cat="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</button>';
-    });
-    bar.innerHTML = html;
-
-    bar.addEventListener('click', function (e) {
-      var btn = e.target.closest('.filter-btn');
-      if (btn) toggleCategory(btn.dataset.cat);
-    });
-
-    sortSel.addEventListener('change', function () {
-      currentSort = sortSel.value;
-      renderAll();
-    });
-
-    renderAll();
-    loadPriceData();
-  }
-
-  init();
+  chips('f-cat', 'categories', 'cat', 10);
+  chips('f-pub', 'publishers', 'pub', 10);
+  document.getElementById('q').oninput = function (e) { state.q = e.target.value; render(); };
+  render();
 })();
 </script>
 </body>
